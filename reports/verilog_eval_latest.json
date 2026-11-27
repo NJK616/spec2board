@@ -1,0 +1,106 @@
+{
+  "mode": "selfcheck",
+  "stamp": "20261122_131252",
+  "subset": [
+    "andgate",
+    "zero",
+    "vector4",
+    "gatesv",
+    "mux9to1v",
+    "rotate100",
+    "dff8ar",
+    "count1to10",
+    "step_one",
+    "always_if2",
+    "bugs_mux2",
+    "kmap3"
+  ],
+  "cells": [
+    {
+      "task_id": "andgate",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 219 samples",
+      "broken_detail": "Mismatches 219 / 219 samples"
+    },
+    {
+      "task_id": "zero",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 20 samples",
+      "broken_detail": "Mismatches 20 / 20 samples"
+    },
+    {
+      "task_id": "vector4",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 100 samples",
+      "broken_detail": "Mismatches 99 / 100 samples"
+    },
+    {
+      "task_id": "gatesv",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 213 samples",
+      "broken_detail": "Mismatches 213 / 213 samples"
+    },
+    {
+      "task_id": "mux9to1v",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 220 samples",
+      "broken_detail": "Mismatches 101 / 220 samples"
+    },
+    {
+      "task_id": "rotate100",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 4005 samples",
+      "broken_detail": "Mismatches 4002 / 4005 samples"
+    },
+    {
+      "task_id": "dff8ar",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 436 samples",
+      "broken_detail": "Mismatches 94 / 436 samples"
+    },
+    {
+      "task_id": "count1to10",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 439 samples",
+      "broken_detail": "Mismatches 418 / 439 samples"
+    },
+    {
+      "task_id": "step_one",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 20 samples",
+      "broken_detail": "Mismatches 20 / 20 samples"
+    },
+    {
+      "task_id": "always_if2",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 121 samples",
+      "broken_detail": "Mismatches 64 / 121 samples"
+    },
+    {
+      "task_id": "bugs_mux2",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 114 samples",
+      "broken_detail": "Mismatches 52 / 114 samples"
+    },
+    {
+      "task_id": "kmap3",
+      "canonical_ok": true,
+      "broken_ok": false,
+      "canonical_detail": "Mismatches 0 / 232 samples",
+      "broken_detail": "Mismatches 9 / 232 samples"
+    }
+  ],
+  "protocol_ok": true,
+  "note": "协议自检：canonical 必 PASS、破坏版必 FAIL；非模型成绩"
+}

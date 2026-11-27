@@ -1,0 +1,171 @@
+{
+  "stamp": "20261127_210708",
+  "backend": "stub",
+  "style": "root_cause",
+  "rounds": 1,
+  "temperature": 0.8,
+  "is_stub": true,
+  "n_samples": 4,
+  "ks": [
+    1,
+    2,
+    4
+  ],
+  "tasks": [
+    "t01_counter4",
+    "t06_pwm"
+  ],
+  "estimator": "pass@k = E_task[1 - C(n-c,k)/C(n,k)]（Chen et al. 2021）",
+  "curve": {
+    "1": 0.0,
+    "2": 0.0,
+    "4": 0.0
+  },
+  "per_task": [
+    {
+      "task": "t01_counter4",
+      "n": 4,
+      "c": 0,
+      "empirical_pass_at_1": 0.0,
+      "compile_rate": 1.0,
+      "avg_rounds": 1.0,
+      "curve": {
+        "1": 0.0,
+        "2": 0.0,
+        "4": 0.0
+      }
+    },
+    {
+      "task": "t06_pwm",
+      "n": 4,
+      "c": 0,
+      "empirical_pass_at_1": 0.0,
+      "compile_rate": 1.0,
+      "avg_rounds": 1.0,
+      "curve": {
+        "1": 0.0,
+        "2": 0.0,
+        "4": 0.0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "task": "t01_counter4",
+      "sample": 1,
+      "ok": false,
+      "pass_at_1": false,
+      "rounds_used": 1,
+      "judge_s": 1.36,
+      "fb_tags": [
+        "condition_missing",
+        "enable"
+      ],
+      "first_compile_ok": true
+    },
+    {
+      "task": "t01_counter4",
+      "sample": 2,
+      "ok": false,
+      "pass_at_1": false,
+      "rounds_used": 1,
+      "judge_s": 1.34,
+      "fb_tags": [
+        "condition_missing",
+        "enable"
+      ],
+      "first_compile_ok": true
+    },
+    {
+      "task": "t01_counter4",
+      "sample": 3,
+      "ok": false,
+      "pass_at_1": false,
+      "rounds_used": 1,
+      "judge_s": 1.65,
+      "fb_tags": [
+        "condition_missing",
+        "enable"
+      ],
+      "first_compile_ok": true
+    },
+    {
+      "task": "t01_counter4",
+      "sample": 4,
+      "ok": false,
+      "pass_at_1": false,
+      "rounds_used": 1,
+      "judge_s": 1.54,
+      "fb_tags": [
+        "condition_missing",
+        "enable"
+      ],
+      "first_compile_ok": true
+    },
+    {
+      "task": "t06_pwm",
+      "sample": 1,
+      "ok": false,
+      "pass_at_1": false,
+      "rounds_used": 1,
+      "judge_s": 1.7,
+      "fb_tags": [
+        "duty_cycle",
+        "inverted",
+        "off_by_one",
+        "polarity",
+        "unknown"
+      ],
+      "first_compile_ok": true
+    },
+    {
+      "task": "t06_pwm",
+      "sample": 2,
+      "ok": false,
+      "pass_at_1": false,
+      "rounds_used": 1,
+      "judge_s": 1.92,
+      "fb_tags": [
+        "duty_cycle",
+        "inverted",
+        "off_by_one",
+        "polarity",
+        "unknown"
+      ],
+      "first_compile_ok": true
+    },
+    {
+      "task": "t06_pwm",
+      "sample": 3,
+      "ok": false,
+      "pass_at_1": false,
+      "rounds_used": 1,
+      "judge_s": 1.76,
+      "fb_tags": [
+        "duty_cycle",
+        "inverted",
+        "off_by_one",
+        "polarity",
+        "unknown"
+      ],
+      "first_compile_ok": true
+    },
+    {
+      "task": "t06_pwm",
+      "sample": 4,
+      "ok": false,
+      "pass_at_1": false,
+      "rounds_used": 1,
+      "judge_s": 1.7,
+      "fb_tags": [
+        "duty_cycle",
+        "inverted",
+        "off_by_one",
+        "polarity",
+        "unknown"
+      ],
+      "first_compile_ok": true
+    }
+  ],
+  "note": "桩模型：只验证采样与估计管线，非真实模型能力"
+}

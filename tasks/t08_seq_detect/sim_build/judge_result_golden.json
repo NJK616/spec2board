@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "compiled": true,
+  "passed": 4,
+  "failed": 0,
+  "failures": [],
+  "passes": [
+    "test_single_match",
+    "test_overlap_matches",
+    "test_no_false_match",
+    "test_async_reset_immediate"
+  ],
+  "vcd": "tasks\\t08_seq_detect\\sim_build\\seq_detect.fst",
+  "gates": {
+    "compile": {
+      "ok": true,
+      "skipped": false,
+      "detail": "iverilog 编译通过"
+    },
+    "lint": {
+      "ok": true,
+      "skipped": false,
+      "detail": "无静态警告",
+      "issues": []
+    },
+    "synth": {
+      "ok": true,
+      "skipped": false,
+      "detail": "综合通过（15 cells）",
+      "issues": []
+    },
+    "sim": {
+      "ok": true,
+      "skipped": false,
+      "detail": "4 过 / 0 败"
+    }
+  },
+  "log_tail": "",
+  "duration_s": 0.0
+}

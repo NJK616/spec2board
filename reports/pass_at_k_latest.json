@@ -1,0 +1,64 @@
+{
+  "stamp": "20261127_210719",
+  "backend": "stub",
+  "style": "root_cause",
+  "rounds": 5,
+  "temperature": 0.8,
+  "is_stub": true,
+  "n_samples": 2,
+  "ks": [
+    1,
+    2
+  ],
+  "tasks": [
+    "t01_counter4"
+  ],
+  "estimator": "pass@k = E_task[1 - C(n-c,k)/C(n,k)]（Chen et al. 2021）",
+  "curve": {
+    "1": 1.0,
+    "2": 1.0
+  },
+  "per_task": [
+    {
+      "task": "t01_counter4",
+      "n": 2,
+      "c": 2,
+      "empirical_pass_at_1": 1.0,
+      "compile_rate": 1.0,
+      "avg_rounds": 2.0,
+      "curve": {
+        "1": 1.0,
+        "2": 1.0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "task": "t01_counter4",
+      "sample": 1,
+      "ok": true,
+      "pass_at_1": false,
+      "rounds_used": 2,
+      "judge_s": 2.93,
+      "fb_tags": [
+        "condition_missing",
+        "enable"
+      ],
+      "first_compile_ok": true
+    },
+    {
+      "task": "t01_counter4",
+      "sample": 2,
+      "ok": true,
+      "pass_at_1": false,
+      "rounds_used": 2,
+      "judge_s": 2.6,
+      "fb_tags": [
+        "condition_missing",
+        "enable"
+      ],
+      "first_compile_ok": true
+    }
+  ],
+  "note": "桩模型：只验证采样与估计管线，非真实模型能力"
+}

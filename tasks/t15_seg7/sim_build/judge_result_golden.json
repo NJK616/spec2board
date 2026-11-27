@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "compiled": true,
+  "passed": 2,
+  "failed": 0,
+  "failures": [],
+  "passes": [
+    "test_digits",
+    "test_polarity"
+  ],
+  "vcd": "tasks\\t15_seg7\\sim_build\\seg7.fst",
+  "gates": {
+    "compile": {
+      "ok": true,
+      "skipped": false,
+      "detail": "iverilog 编译通过"
+    },
+    "lint": {
+      "ok": true,
+      "skipped": false,
+      "detail": "无静态警告",
+      "issues": []
+    },
+    "synth": {
+      "ok": true,
+      "skipped": false,
+      "detail": "综合通过（65 cells）",
+      "issues": []
+    },
+    "sim": {
+      "ok": true,
+      "skipped": false,
+      "detail": "2 过 / 0 败"
+    }
+  },
+  "log_tail": "",
+  "duration_s": 0.0
+}

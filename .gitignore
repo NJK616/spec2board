@@ -1,0 +1,21 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+sim_build/
+# 例外：golden 的四关存证要入库，新机器 clone 即见绿色基线（编译产物仍不入库）
+!tasks/*/sim_build/
+tasks/*/sim_build/*
+!tasks/*/sim_build/judge_result_golden.json
+results.xml
+*.vcd
+runs/
+candidate.v
+student.v
+reports/mutants/
+dist/
+
+# 公开仓库不入库的本机产物
+vtb_build/
+*.vvp
+reports/once_*.json

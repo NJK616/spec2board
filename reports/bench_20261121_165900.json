@@ -1,0 +1,167 @@
+{
+  "stamp": "20261121_165900",
+  "backend": "stub",
+  "candidates": 1,
+  "max_rounds": 5,
+  "temperature": 0.2,
+  "is_stub": true,
+  "note": "桩模型：只认反馈里显式给出的根因标签，用于验证闭环管线，非真实模型成绩",
+  "cells": [
+    {
+      "task": "t02_fifo",
+      "style": "raw",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 1,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": true,
+      "rounds_used": 2,
+      "judge_s": 2.53,
+      "wall_s": 2.58,
+      "fb_chars": 85,
+      "fb_has_lines": false,
+      "fb_has_snippet": false,
+      "fb_tags": [
+        "concurrent_rw",
+        "count_update"
+      ],
+      "early_stop": false,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 1.335584700000254,
+          "best": 0,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.335584700000254
+            }
+          ],
+          "feedback": "仿真没通过，报错如下，请修复：\ntest_concurrent_rw_no_loss: 满时弹一写一 count 应守恒 16，实际 15\nassert 15 == 16",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                2'b11:   count <= count - 5'd1;\n            endcase\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "passed": 3,
+          "failed": 0,
+          "compiled": true,
+          "duration_s": 1.192586700000902,
+          "best": 0,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 1.192586700000902
+            }
+          ],
+          "feedback": "",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+    },
+    {
+      "task": "t02_fifo",
+      "style": "guided",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 1,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": true,
+      "rounds_used": 2,
+      "judge_s": 2.33,
+      "wall_s": 2.35,
+      "fb_chars": 1328,
+      "fb_has_lines": true,
+      "fb_has_snippet": true,
+      "fb_tags": [
+        "concurrent_rw",
+        "count_update"
+      ],
+      "early_stop": false,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 1.1546214999998483,
+          "best": 0,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.1546214999998483
+            }
+          ],
+          "feedback": "# 判卷未通过 —— 错题本\n\n**阶段：仿真失败**（2 过 / 1 败）\n\n## 1. 失败用例 `test_concurrent_rw_no_loss`  〔concurrent_rw, count_update〕\n- 现象：test_concurrent_rw_no_loss: 满时弹一写一 count 应守恒 16，实际 15\nassert 15 == 16\n- 推断根因：同一拍既读又写的分支被漏掉，count 只按单写/单读两种情况更新。\n- 修改方向：按 `{do_wr, do_rd}` 三态讨论：`2'b10`→+1、`2'b01`→-1、`2'b11`→不变。\n- 代码定位（test_concurrent_rw_no_loss）：tb 第 101 行断言失败\n  · count：RTL L39 `2'b10:   count <= count + 5'd1;`（时序，敏感表 L26，受 L31/L38 门控）\n  · count：RTL L40 `2'b01:   count <= count - 5'd1;`（时序，敏感表 L26，受 L31/L38 门控）\n  · [控制] do_wr：RTL L20 `wire do_wr = wr_en && (count != 5'd16 || do_rd);`（组合，上游 wr_en/count/do_rd）　← 优先核查\n  · [控制] do_rd：RTL L19 `wire do_rd = rd_en && (count != 5'd0);`（组合，上游 rd_en/count）　← 优先核查\n\n## 已通过（改动时不得破坏）\n这些用例现在是绿的，修 bug 时别把它们带崩（回归）：\n- test_fill_drain_in_order\n- test_full_discards_write\n\n## 专家指导（按根因检索，含可抄的正确写法）\n### 同拍读写的 count 更新　〔concurrent_rw〕\n- 把 `{do_wr, do_rd}` 当 2 位状态穷举：10→+1、01→-1、11→不变、00→不变。\n- “弹一写一”是 FIFO 满时仍能吞吐的关键：满 && 同拍在读 → 允许写入，count 守恒。\n- 漏掉 11 分支（落到 default 减 1）会让 count 单调下溢，后续 full/empty 全错。\n正确写法参考：\n```verilog\ncase ({do_wr, do_rd})\n    2'b10:   count <= count + 5'd1;\n    2'b01:   count <= count - 5'd1;\n    default: count <= count;      // 2'b11 弹一写一 / 2'b00 都不动\nendcase\n```\n经验出处：RTLLM（HKUST）FIFO 题族：并发读写守恒是区分“能跑”与“正确”的分水岭\n\n\n## 输出要求\n只输出修改后的**完整** Verilog 模块，不要解释、不要省略原有正确逻辑；模块名、端口名、端口方向与位宽必须与规格完全一致。",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                2'b11:   count <= count - 5'd1;\n            endcase\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "passed": 3,
+          "failed": 0,
+          "compiled": true,
+          "duration_s": 1.1800167999990663,
+          "best": 0,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 1.1800167999990663
+            }
+          ],
+          "feedback": "",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+    }
+  ],
+  "summary": [
+    {
+      "style": "raw",
+      "label": "raw 对照（只转发报错）",
+      "n": 1,
+      "final_pass": 1,
+      "pass_rate": 1.0,
+      "pass_at_1": 0,
+      "avg_rounds": 2.0,
+      "avg_fb_chars": 85,
+      "line_loc_rate": 0.0
+    },
+    {
+      "style": "guided",
+      "label": "根因 + 专家指导检索",
+      "n": 1,
+      "final_pass": 1,
+      "pass_rate": 1.0,
+      "pass_at_1": 0,
+      "avg_rounds": 2.0,
+      "avg_fb_chars": 1328,
+      "line_loc_rate": 1.0
+    }
+  ]
+}

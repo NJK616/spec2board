@@ -1,0 +1,4 @@
+{
+  "top": "uart_tx",
+  "name": "UART 发送器（8N1 · LSB first · 波特率参数化）"
+}

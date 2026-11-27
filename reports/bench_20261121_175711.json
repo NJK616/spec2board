@@ -1,0 +1,820 @@
+{
+  "stamp": "20261121_175711",
+  "backend": "stub",
+  "candidates": 2,
+  "max_rounds": 5,
+  "temperature": 0.2,
+  "is_stub": true,
+  "note": "桩模型：只认反馈里显式声明的根因标签，用于验证闭环管线，非真实模型成绩",
+  "cells": [
+    {
+      "task": "t01_counter4",
+      "style": "raw",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 2,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": false,
+      "rounds_used": 3,
+      "judge_s": 4.75,
+      "wall_s": 3.82,
+      "fb_chars": 69,
+      "fb_has_lines": false,
+      "fb_has_snippet": false,
+      "fb_tags": [
+        "boundary",
+        "wrap"
+      ],
+      "early_stop": true,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9173713000018324,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9938203999990947
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9173713000018324
+            }
+          ],
+          "feedback": "仿真没通过，报错如下，请修复：\ntest_count_and_wrap: 第 15 拍：期望 0，实际 15\nassert 15 == 0",
+          "code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= (count == 4'd15) ? 4'd15 : count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9451867999996466,
+          "best": 0,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9451867999996466
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9460474999978032
+            }
+          ],
+          "feedback": "仿真没通过，报错如下，请修复：\ntest_count_and_wrap: 第 15 拍：期望 0，实际 15\nassert 15 == 0",
+          "code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= (count == 4'd15) ? 4'd15 : count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 3,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9451867999996466,
+          "best": 0,
+          "candidates": [],
+          "feedback": "[提前终止] 模型未做任何修改",
+          "code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= (count == 4'd15) ? 4'd15 : count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= (count == 4'd15) ? 4'd15 : count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+    },
+    {
+      "task": "t01_counter4",
+      "style": "root_cause",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 2,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": true,
+      "rounds_used": 2,
+      "judge_s": 3.74,
+      "wall_s": 3.79,
+      "fb_chars": 662,
+      "fb_has_lines": true,
+      "fb_has_snippet": false,
+      "fb_tags": [
+        "boundary",
+        "wrap"
+      ],
+      "early_stop": false,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9143098999993526,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9780086999999185
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9143098999993526
+            }
+          ],
+          "feedback": "# 判卷未通过 —— 错题本\n\n**阶段：仿真失败**（2 过 / 1 败）\n\n## 1. 失败用例 `test_count_and_wrap`  〔wrap, boundary〕\n- 现象：test_count_and_wrap: 第 15 拍：期望 0，实际 15\nassert 15 == 0\n- 数值线索：期望 0 / 实际 15 按位相反 —— 某个标志或取反逻辑接反了。\n- 推断根因：计数到边界被钳位/饱和，而不是按位宽自然溢出回绕。\n- 修改方向：定宽寄存器直接 `count <= count + 1` 就会 15→0；删掉 `if (count == MAX)` 的钳位。\n- 代码定位（test_count_and_wrap）：tb 第 50 行断言失败\n  · count：RTL L14 `count <= (count == 4'd15) ? 4'd15 : count + 4'd1;`（时序，敏感表 L10，受 L13 门控）\n  · count：RTL L12 `count <= 4'd0;`（时序，敏感表 L10，受 L11 门控）\n\n## 已通过（改动时不得破坏）\n这些用例现在是绿的，修 bug 时别把它们带崩（回归）：\n- test_async_reset_goes_zero\n- test_hold_when_disabled\n\n## 输出要求\n只输出修改后的**完整** Verilog 模块，不要解释、不要省略原有正确逻辑；模块名、端口名、端口方向与位宽必须与规格完全一致。",
+          "code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= (count == 4'd15) ? 4'd15 : count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "passed": 3,
+          "failed": 0,
+          "compiled": true,
+          "duration_s": 0.9167302999994718,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 0.9331673000015144
+            },
+            {
+              "index": 1,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 0.9167302999994718
+            }
+          ],
+          "feedback": "",
+          "code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+    },
+    {
+      "task": "t01_counter4",
+      "style": "guided",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 2,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": true,
+      "rounds_used": 2,
+      "judge_s": 3.67,
+      "wall_s": 3.68,
+      "fb_chars": 1106,
+      "fb_has_lines": true,
+      "fb_has_snippet": true,
+      "fb_tags": [
+        "boundary",
+        "wrap"
+      ],
+      "early_stop": false,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9055238999972062,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9181016000002273
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9055238999972062
+            }
+          ],
+          "feedback": "# 判卷未通过 —— 错题本\n\n**阶段：仿真失败**（2 过 / 1 败）\n\n## 1. 失败用例 `test_count_and_wrap`  〔wrap, boundary〕\n- 现象：test_count_and_wrap: 第 15 拍：期望 0，实际 15\nassert 15 == 0\n- 数值线索：期望 0 / 实际 15 按位相反 —— 某个标志或取反逻辑接反了。\n- 推断根因：计数到边界被钳位/饱和，而不是按位宽自然溢出回绕。\n- 修改方向：定宽寄存器直接 `count <= count + 1` 就会 15→0；删掉 `if (count == MAX)` 的钳位。\n- 代码定位（test_count_and_wrap）：tb 第 50 行断言失败\n  · count：RTL L14 `count <= (count == 4'd15) ? 4'd15 : count + 4'd1;`（时序，敏感表 L10，受 L13 门控）\n  · count：RTL L12 `count <= 4'd0;`（时序，敏感表 L10，受 L11 门控）\n\n## 已通过（改动时不得破坏）\n这些用例现在是绿的，修 bug 时别把它们带崩（回归）：\n- test_async_reset_goes_zero\n- test_hold_when_disabled\n\n## 专家指导（按根因检索，含可抄的正确写法）\n### 边界回绕 vs 饱和　〔wrap〕\n- 定宽寄存器加法天然回绕：`count <= count + 4'd1;` 在 15 之后自动回 0，不需要任何 if。\n- 看到 `if (count == MAX) count <= MAX;` 就是饱和语义，与“回绕”规格直接冲突。\n- 位宽是回绕的模：4 位模 16、5 位模 32。要改回绕点只能改位宽，不能加钳位。\n正确写法参考：\n```verilog\nreg [3:0] count;\nalways @(posedge clk) count <= count + 4'd1;  // 15 -> 0 自动回绕\n// 错误写法：count <= (count == 4'd15) ? 4'd15 : count + 4'd1;  // 这是饱和\n```\n经验出处：VerilogEval / HDLBits 计数器题族：wrap 与 saturate 是两种必须区分的规格语义\n\n\n## 输出要求\n只输出修改后的**完整** Verilog 模块，不要解释、不要省略原有正确逻辑；模块名、端口名、端口方向与位宽必须与规格完全一致。",
+          "code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= (count == 4'd15) ? 4'd15 : count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "passed": 3,
+          "failed": 0,
+          "compiled": true,
+          "duration_s": 0.9173812999979418,
+          "best": 0,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 0.9173812999979418
+            },
+            {
+              "index": 1,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 0.9284367000000202
+            }
+          ],
+          "feedback": "",
+          "code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+    },
+    {
+      "task": "t02_fifo",
+      "style": "raw",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 2,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": false,
+      "rounds_used": 3,
+      "judge_s": 4.69,
+      "wall_s": 3.78,
+      "fb_chars": 67,
+      "fb_has_lines": false,
+      "fb_has_snippet": false,
+      "fb_tags": [
+        "empty_flag",
+        "underflow"
+      ],
+      "early_stop": true,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9556628000027558,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9568686000020534
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9556628000027558
+            }
+          ],
+          "feedback": "仿真没通过，报错如下，请修复：\ntest_fill_drain_in_order: 空读不得消耗任何数据\nassert 31 == 0",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en;\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9204986000004283,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9398511999970651
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9204986000004283
+            }
+          ],
+          "feedback": "仿真没通过，报错如下，请修复：\ntest_fill_drain_in_order: 空读不得消耗任何数据\nassert 31 == 0",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en;\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 3,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9204986000004283,
+          "best": 0,
+          "candidates": [],
+          "feedback": "[提前终止] 模型未做任何修改",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en;\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en;\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+    },
+    {
+      "task": "t02_fifo",
+      "style": "root_cause",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 2,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": true,
+      "rounds_used": 2,
+      "judge_s": 3.73,
+      "wall_s": 3.75,
+      "fb_chars": 800,
+      "fb_has_lines": true,
+      "fb_has_snippet": false,
+      "fb_tags": [
+        "empty_flag",
+        "underflow"
+      ],
+      "early_stop": false,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9303454999972018,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.938955800000258
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9303454999972018
+            }
+          ],
+          "feedback": "# 判卷未通过 —— 错题本\n\n**阶段：仿真失败**（2 过 / 1 败）\n\n## 1. 失败用例 `test_fill_drain_in_order`  〔underflow, empty_flag〕\n- 现象：test_fill_drain_in_order: 空读不得消耗任何数据\nassert 31 == 0\n- 推断根因：读使能没被空标志拦截，空队列仍在弹出，读指针/count 下溢。\n- 修改方向：`do_rd = rd_en && !empty`，count 用无符号比较兜住 0。\n- 代码定位（test_fill_drain_in_order）：tb 第 55 行断言失败\n  · count：RTL L39 `2'b10:   count <= count + 5'd1;`（时序，敏感表 L26，受 L31/L38 门控）\n  · count：RTL L40 `2'b01:   count <= count - 5'd1;`（时序，敏感表 L26，受 L31/L38 门控）\n  · [控制] do_wr：RTL L20 `wire do_wr = wr_en && (count != 5'd16 || do_rd);`（组合，上游 wr_en/count/do_rd）　← 优先核查\n  · [控制] do_rd：RTL L19 `wire do_rd = rd_en;`（组合，上游 rd_en）　← 优先核查\n\n## 已通过（改动时不得破坏）\n这些用例现在是绿的，修 bug 时别把它们带崩（回归）：\n- test_full_discards_write\n- test_concurrent_rw_no_loss\n\n## 输出要求\n只输出修改后的**完整** Verilog 模块，不要解释、不要省略原有正确逻辑；模块名、端口名、端口方向与位宽必须与规格完全一致。",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en;\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "passed": 3,
+          "failed": 0,
+          "compiled": true,
+          "duration_s": 0.9302984000023571,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 0.935069699997257
+            },
+            {
+              "index": 1,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 0.9302984000023571
+            }
+          ],
+          "feedback": "",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+    },
+    {
+      "task": "t02_fifo",
+      "style": "guided",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 2,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": true,
+      "rounds_used": 2,
+      "judge_s": 3.74,
+      "wall_s": 3.75,
+      "fb_chars": 1187,
+      "fb_has_lines": true,
+      "fb_has_snippet": true,
+      "fb_tags": [
+        "empty_flag",
+        "underflow"
+      ],
+      "early_stop": false,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 0.9021878999992623,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9740707000019029
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 0.9021878999992623
+            }
+          ],
+          "feedback": "# 判卷未通过 —— 错题本\n\n**阶段：仿真失败**（2 过 / 1 败）\n\n## 1. 失败用例 `test_fill_drain_in_order`  〔underflow, empty_flag〕\n- 现象：test_fill_drain_in_order: 空读不得消耗任何数据\nassert 31 == 0\n- 推断根因：读使能没被空标志拦截，空队列仍在弹出，读指针/count 下溢。\n- 修改方向：`do_rd = rd_en && !empty`，count 用无符号比较兜住 0。\n- 代码定位（test_fill_drain_in_order）：tb 第 55 行断言失败\n  · count：RTL L39 `2'b10:   count <= count + 5'd1;`（时序，敏感表 L26，受 L31/L38 门控）\n  · count：RTL L40 `2'b01:   count <= count - 5'd1;`（时序，敏感表 L26，受 L31/L38 门控）\n  · [控制] do_wr：RTL L20 `wire do_wr = wr_en && (count != 5'd16 || do_rd);`（组合，上游 wr_en/count/do_rd）　← 优先核查\n  · [控制] do_rd：RTL L19 `wire do_rd = rd_en;`（组合，上游 rd_en）　← 优先核查\n\n## 已通过（改动时不得破坏）\n这些用例现在是绿的，修 bug 时别把它们带崩（回归）：\n- test_full_discards_write\n- test_concurrent_rw_no_loss\n\n## 专家指导（按根因检索，含可抄的正确写法）\n### 空读必须被忽略　〔underflow〕\n- 读使能要被空标志门控：`do_rd = rd_en && !empty`，空队列弹出会让指针/count 下溢。\n- 无符号 count 减到 0 以下会回绕成最大值，full/empty 随之全乱，错误会放大到整队。\n- 空读时 rdata 可以是任意值，但 count 与指针必须纹丝不动。\n正确写法参考：\n```verilog\nwire do_rd = rd_en && (count != 5'd0);\nassign empty = (count == 5'd0);\n// 错误写法：wire do_rd = rd_en;  // 空读也弹 → count 下溢\n```\n经验出处：CraftRTL（ICLR'25）：边界条件（空/满）是合成修复数据的主力来源\n\n\n## 输出要求\n只输出修改后的**完整** Verilog 模块，不要解释、不要省略原有正确逻辑；模块名、端口名、端口方向与位宽必须与规格完全一致。",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en;\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "passed": 3,
+          "failed": 0,
+          "compiled": true,
+          "duration_s": 0.9284145000019635,
+          "best": 0,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 0.9284145000019635
+            },
+            {
+              "index": 1,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 0.9303589000010106
+            }
+          ],
+          "feedback": "",
+          "code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t02_fifo golden 参考实现（手写）\n// 规格见 tasks/t02_fifo/spec.md —— FWFT 读：rdata 组合输出队头\n`timescale 1ns/1ps\nmodule fifo16x8 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       wr_en,\n    input  wire [7:0] wdata,\n    input  wire       rd_en,\n    output wire [7:0] rdata,\n    output wire       full,\n    output wire       empty,\n    output reg  [4:0] count\n);\n\n    reg [7:0] mem [0:15];\n    reg [3:0] wr_ptr, rd_ptr;\n\n    wire do_rd = rd_en && (count != 5'd0);\n    wire do_wr = wr_en && (count != 5'd16 || do_rd);  // 满时同拍在读 → 弹一写一\n\n    assign full  = (count == 5'd16);\n    assign empty = (count == 5'd0);\n    assign rdata = mem[rd_ptr];\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            wr_ptr <= 4'd0;\n            rd_ptr <= 4'd0;\n            count  <= 5'd0;\n        end else begin\n            if (do_wr) begin\n                mem[wr_ptr] <= wdata;\n                wr_ptr <= wr_ptr + 4'd1;\n            end\n            if (do_rd)\n                rd_ptr <= rd_ptr + 4'd1;\n            case ({do_wr, do_rd})\n                2'b10:   count <= count + 5'd1;\n                2'b01:   count <= count - 5'd1;\n                default: count <= count;  // 弹一写一 / 都不动\n            endcase\n        end\n    end\n\nendmodule\n"
+    },
+    {
+      "task": "t03_uart_tx",
+      "style": "raw",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 2,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": false,
+      "rounds_used": 3,
+      "judge_s": 5.76,
+      "wall_s": 4.63,
+      "fb_chars": 83,
+      "fb_has_lines": false,
+      "fb_has_snippet": false,
+      "fb_tags": [
+        "busy_flag",
+        "handshake"
+      ],
+      "early_stop": true,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 1.135528200000408,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.1985769999992044
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.135528200000408
+            }
+          ],
+          "feedback": "仿真没通过，报错如下，请修复：\ntest_back_to_back_and_busy: 停止位结束后 busy 必须拉低\nassert Logic('1') == 0",
+          "code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b1;\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 1.139519799999107,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.1422406999990926
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.139519799999107
+            }
+          ],
+          "feedback": "仿真没通过，报错如下，请修复：\ntest_back_to_back_and_busy: 停止位结束后 busy 必须拉低\nassert Logic('1') == 0",
+          "code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b1;\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 3,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 1.139519799999107,
+          "best": 0,
+          "candidates": [],
+          "feedback": "[提前终止] 模型未做任何修改",
+          "code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b1;\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b1;\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+    },
+    {
+      "task": "t03_uart_tx",
+      "style": "root_cause",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 2,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": true,
+      "rounds_used": 2,
+      "judge_s": 4.77,
+      "wall_s": 4.79,
+      "fb_chars": 769,
+      "fb_has_lines": true,
+      "fb_has_snippet": false,
+      "fb_tags": [
+        "busy_flag",
+        "handshake"
+      ],
+      "early_stop": false,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 1.1541211000003386,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.1908837000009953
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.1541211000003386
+            }
+          ],
+          "feedback": "# 判卷未通过 —— 错题本\n\n**阶段：仿真失败**（2 过 / 1 败）\n\n## 1. 失败用例 `test_back_to_back_and_busy`  〔handshake, busy_flag〕\n- 现象：test_back_to_back_and_busy: 停止位结束后 busy 必须拉低\nassert Logic('1') == 0\n- 推断根因：握手标志位状态机退出条件错，busy 一直不释放，后续请求全被吃掉。\n- 修改方向：在最后一位（停止位）结束的同一拍 `busy <= 1'b0`，回空闲态。\n- 代码定位（test_back_to_back_and_busy）：tb 第 113 行断言失败\n  · busy：RTL L36 `busy     <= 1'b1;`（时序，敏感表 L22，受 L29/L31 门控）\n  · busy：RTL L41 `busy <= 1'b1;`（时序，敏感表 L22，受 L38/L40 门控）\n  · [控制] baud_cnt：RTL L35 `baud_cnt <= 9'd0;`（时序，敏感表 L22，受 L29/L31 门控）　← 优先核查\n  · [控制] bit_cnt：RTL L34 `bit_cnt  <= 4'd0;`（时序，敏感表 L22，受 L29/L31 门控）　← 优先核查\n\n## 已通过（改动时不得破坏）\n这些用例现在是绿的，修 bug 时别把它们带崩（回归）：\n- test_frame_format_lsb_first\n- test_bit_width_accumulated\n\n## 输出要求\n只输出修改后的**完整** Verilog 模块，不要解释、不要省略原有正确逻辑；模块名、端口名、端口方向与位宽必须与规格完全一致。",
+          "code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b1;\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "passed": 3,
+          "failed": 0,
+          "compiled": true,
+          "duration_s": 1.211358200001996,
+          "best": 0,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 1.211358200001996
+            },
+            {
+              "index": 1,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 1.217779700000392
+            }
+          ],
+          "feedback": "",
+          "code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b0;           // 停止位结束，回空闲\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b0;           // 停止位结束，回空闲\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+    },
+    {
+      "task": "t03_uart_tx",
+      "style": "guided",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 2,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": true,
+      "rounds_used": 2,
+      "judge_s": 4.73,
+      "wall_s": 4.74,
+      "fb_chars": 1127,
+      "fb_has_lines": true,
+      "fb_has_snippet": true,
+      "fb_tags": [
+        "busy_flag",
+        "handshake"
+      ],
+      "early_stop": false,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 1.12161019999985,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.207198599997355
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.12161019999985
+            }
+          ],
+          "feedback": "# 判卷未通过 —— 错题本\n\n**阶段：仿真失败**（2 过 / 1 败）\n\n## 1. 失败用例 `test_back_to_back_and_busy`  〔handshake, busy_flag〕\n- 现象：test_back_to_back_and_busy: 停止位结束后 busy 必须拉低\nassert Logic('1') == 0\n- 推断根因：握手标志位状态机退出条件错，busy 一直不释放，后续请求全被吃掉。\n- 修改方向：在最后一位（停止位）结束的同一拍 `busy <= 1'b0`，回空闲态。\n- 代码定位（test_back_to_back_and_busy）：tb 第 113 行断言失败\n  · busy：RTL L36 `busy     <= 1'b1;`（时序，敏感表 L22，受 L29/L31 门控）\n  · busy：RTL L41 `busy <= 1'b1;`（时序，敏感表 L22，受 L38/L40 门控）\n  · [控制] baud_cnt：RTL L35 `baud_cnt <= 9'd0;`（时序，敏感表 L22，受 L29/L31 门控）　← 优先核查\n  · [控制] bit_cnt：RTL L34 `bit_cnt  <= 4'd0;`（时序，敏感表 L22，受 L29/L31 门控）　← 优先核查\n\n## 已通过（改动时不得破坏）\n这些用例现在是绿的，修 bug 时别把它们带崩（回归）：\n- test_frame_format_lsb_first\n- test_bit_width_accumulated\n\n## 专家指导（按根因检索，含可抄的正确写法）\n### busy 不释放，后续请求被吃掉　〔handshake〕\n- 停止位结束的同一拍 `busy <= 1'b0`，状态机回空闲，才能接下一帧。\n- busy 的置位与清零必须在互斥分支里，否则会出现“永远忙”或“永远闲”。\n- 握手类 bug 的典型症状：第一帧全对、第二帧全错——先查退出条件而不是数据通路。\n正确写法参考：\n```verilog\nSTOP: begin\n    tx   <= 1'b1;        // 停止位\n    busy <= 1'b0;        // 同拍释放，回空闲\n    state <= IDLE;\nend\n```\n经验出处：AutoChip（TODAES'25）：状态机退出条件是反馈循环里最难自修的一类\n\n\n## 输出要求\n只输出修改后的**完整** Verilog 模块，不要解释、不要省略原有正确逻辑；模块名、端口名、端口方向与位宽必须与规格完全一致。",
+          "code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b1;\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "passed": 3,
+          "failed": 0,
+          "compiled": true,
+          "duration_s": 1.1978076999985205,
+          "best": 1,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 1.20522340000025
+            },
+            {
+              "index": 1,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 1.1978076999985205
+            }
+          ],
+          "feedback": "",
+          "code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b0;           // 停止位结束，回空闲\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t03_uart_tx golden 参考实现（手写）\n// 规格见 tasks/t03_uart_tx/spec.md —— 8N1，LSB first，波特率参数化\n`timescale 1ns/1ps\nmodule uart_tx #(\n    parameter integer CLK_HZ = 50000000,\n    parameter integer BAUD   = 115200\n) (\n    input  wire       clk,\n    input  wire       rst_n,    // 异步低有效复位\n    input  wire       tx_start,\n    input  wire [7:0] tx_data,\n    output reg        tx,\n    output reg        busy\n);\n\n    localparam integer BIT_CLKS = CLK_HZ / BAUD;  // 默认 434\n\n    reg [3:0] bit_cnt;    // 0=起始位, 1..8=数据位, 9=停止位\n    reg [8:0] shifter;    // {停止位1, D7..D0}，shifter[0] 先出\n    reg [8:0] baud_cnt;   // 位内计数（BIT_CLKS 最大 434，9 位够用）\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n) begin\n            tx       <= 1'b1;\n            busy     <= 1'b0;\n            bit_cnt  <= 4'd0;\n            shifter  <= 9'h1FF;\n            baud_cnt <= 9'd0;\n        end else if (!busy) begin\n            tx <= 1'b1;                 // 空闲恒高\n            if (tx_start) begin\n                tx       <= 1'b0;       // 立即进入起始位\n                shifter  <= {1'b1, tx_data};\n                bit_cnt  <= 4'd0;\n                baud_cnt <= 9'd0;\n                busy     <= 1'b1;\n            end\n        end else if (baud_cnt == BIT_CLKS - 1) begin\n            baud_cnt <= 9'd0;\n            if (bit_cnt == 4'd9) begin\n                busy <= 1'b0;           // 停止位结束，回空闲\n                tx   <= 1'b1;\n            end else begin\n                bit_cnt  <= bit_cnt + 4'd1;\n                tx       <= shifter[0]; // LSB first\n                shifter  <= {1'b1, shifter[8:1]};\n            end\n        end else begin\n            baud_cnt <= baud_cnt + 9'd1;\n        end\n    end\n\nendmodule\n"
+    }
+  ],
+  "summary": [
+    {
+      "style": "raw",
+      "label": "raw 对照（只转发报错）",
+      "n": 3,
+      "final_pass": 0,
+      "pass_rate": 0.0,
+      "pass_at_1": 0,
+      "avg_rounds": 3.0,
+      "avg_fb_chars": 73,
+      "line_loc_rate": 0.0
+    },
+    {
+      "style": "root_cause",
+      "label": "根因错题本 + 代码定位",
+      "n": 3,
+      "final_pass": 3,
+      "pass_rate": 1.0,
+      "pass_at_1": 0,
+      "avg_rounds": 2.0,
+      "avg_fb_chars": 744,
+      "line_loc_rate": 1.0
+    },
+    {
+      "style": "guided",
+      "label": "根因 + 专家指导检索",
+      "n": 3,
+      "final_pass": 3,
+      "pass_rate": 1.0,
+      "pass_at_1": 0,
+      "avg_rounds": 2.0,
+      "avg_fb_chars": 1140,
+      "line_loc_rate": 1.0
+    }
+  ]
+}

@@ -1,0 +1,3008 @@
+[
+  {
+    "task": "t01_counter4",
+    "bug_id": "sync_reset_only",
+    "desc": "复位改成同步（漏掉 negedge rst_n）",
+    "gt_tags": [
+      "reset",
+      "async_reset_missing"
+    ],
+    "rtl": "reports\\mutants\\t01_counter4__sync_reset_only.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_async_reset_goes_zero: 异步复位必须立即清 0（与 clk 无关），实际 3\nassert 3 == 0\n +  where 3 = int(LogicArray('0011', Range(3, 'downto', 0)))\n +    where LogicArray('0011', Range(3, 'downto', 0)) = PackedObject(counter4.count).value\n +      where PackedObject(counter4.count) = HierarchyObject(counter4 with definition counter4 (at candidate.v)).count"
+      ],
+      "passes": [
+        "test_count_and_wrap",
+        "test_hold_when_disabled"
+      ],
+      "vcd": "tasks\\t01_counter4\\sim_build\\counter4.fst",
+      "duration_s": 1.6584058000007644,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（11 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t01_counter4",
+    "bug_id": "en_ignored",
+    "desc": "使能信号被忽略，恒计数",
+    "gt_tags": [
+      "enable",
+      "condition_missing"
+    ],
+    "rtl": "reports\\mutants\\t01_counter4__en_ignored.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_hold_when_disabled: en=0 应保持 1，实际 3\nassert 3 == 1"
+      ],
+      "passes": [
+        "test_async_reset_goes_zero",
+        "test_count_and_wrap"
+      ],
+      "vcd": "tasks\\t01_counter4\\sim_build\\counter4.fst",
+      "duration_s": 1.5719503000145778,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（10 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t01_counter4",
+    "bug_id": "saturate_no_wrap",
+    "desc": "到 15 饱和而非回绕",
+    "gt_tags": [
+      "wrap",
+      "boundary"
+    ],
+    "rtl": "reports\\mutants\\t01_counter4__saturate_no_wrap.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_count_and_wrap: 第 15 拍：期望 0，实际 15\nassert 15 == 0"
+      ],
+      "passes": [
+        "test_async_reset_goes_zero",
+        "test_hold_when_disabled"
+      ],
+      "vcd": "tasks\\t01_counter4\\sim_build\\counter4.fst",
+      "duration_s": 1.6309346000198275,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（16 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t01_counter4",
+    "bug_id": "compile_error",
+    "desc": "漏写 endmodule（编译期失败）",
+    "gt_tags": [
+      "compile_error",
+      "syntax"
+    ],
+    "rtl": "reports\\mutants\\t01_counter4__compile_error.v",
+    "result": {
+      "ok": false,
+      "compiled": false,
+      "passed": 0,
+      "failed": 0,
+      "failures": [
+        "candidate.v:17: syntax error",
+        "[iverilog 编译失败]\ncandidate.v:17: syntax error\nI give up."
+      ],
+      "passes": [],
+      "vcd": null,
+      "duration_s": 0.5122775000054389,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": false,
+          "skipped": false,
+          "detail": "candidate.v:17: syntax error"
+        },
+        "lint": {
+          "ok": null,
+          "skipped": true,
+          "detail": "编译失败，后续关跳过"
+        },
+        "sim": {
+          "ok": null,
+          "skipped": true,
+          "detail": "编译失败，后续关跳过"
+        },
+        "synth": {
+          "ok": null,
+          "skipped": true,
+          "detail": "编译失败，后续关跳过"
+        }
+      }
+    }
+  },
+  {
+    "task": "t02_fifo",
+    "bug_id": "no_full_guard",
+    "desc": "满时不拦截写入，数据被覆盖",
+    "gt_tags": [
+      "overflow",
+      "full_flag"
+    ],
+    "rtl": "reports\\mutants\\t02_fifo__no_full_guard.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_full_discards_write: 满时第 1 次写入必须被丢弃，count 应保持 16\nassert 17 == 16\n +  where 17 = int(LogicArray('10001', Range(4, 'downto', 0)))\n +    where LogicArray('10001', Range(4, 'downto', 0)) = PackedObject(fifo16x8.count).value\n +      where PackedObject(fifo16x8.count) = HierarchyObject(fifo16x8 with definition fifo16x8 (at candidate.v)).count"
+      ],
+      "passes": [
+        "test_fill_drain_in_order",
+        "test_concurrent_rw_no_loss"
+      ],
+      "vcd": "tasks\\t02_fifo\\sim_build\\fifo16x8.fst",
+      "duration_s": 1.8292143000289798,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（491 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t02_fifo",
+    "bug_id": "no_empty_guard",
+    "desc": "空时仍允许弹出，count 下溢",
+    "gt_tags": [
+      "underflow",
+      "empty_flag"
+    ],
+    "rtl": "reports\\mutants\\t02_fifo__no_empty_guard.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_fill_drain_in_order: 空读不得消耗任何数据\nassert 31 == 0\n +  where 31 = int(LogicArray('11111', Range(4, 'downto', 0)))\n +    where LogicArray('11111', Range(4, 'downto', 0)) = PackedObject(fifo16x8.count).value\n +      where PackedObject(fifo16x8.count) = HierarchyObject(fifo16x8 with definition fifo16x8 (at candidate.v)).count"
+      ],
+      "passes": [
+        "test_full_discards_write",
+        "test_concurrent_rw_no_loss"
+      ],
+      "vcd": "tasks\\t02_fifo\\sim_build\\fifo16x8.fst",
+      "duration_s": 1.76590070000384,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（492 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t02_fifo",
+    "bug_id": "concurrent_rw_count_wrong",
+    "desc": "同时读写时 count 误减（漏判弹一写一）",
+    "gt_tags": [
+      "concurrent_rw",
+      "count_update"
+    ],
+    "rtl": "reports\\mutants\\t02_fifo__concurrent_rw_count_wrong.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_concurrent_rw_no_loss: 满时弹一写一 count 应守恒 16，实际 15\nassert 15 == 16\n +  where 15 = int(LogicArray('01111', Range(4, 'downto', 0)))\n +    where LogicArray('01111', Range(4, 'downto', 0)) = PackedObject(fifo16x8.count).value\n +      where PackedObject(fifo16x8.count) = HierarchyObject(fifo16x8 with definition fifo16x8 (at candidate.v)).count"
+      ],
+      "passes": [
+        "test_fill_drain_in_order",
+        "test_full_discards_write"
+      ],
+      "vcd": "tasks\\t02_fifo\\sim_build\\fifo16x8.fst",
+      "duration_s": 1.8571924000279978,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（494 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t02_fifo",
+    "bug_id": "rdata_offbyone",
+    "desc": "读口指到下一个数据（FWFT 取错地址）",
+    "gt_tags": [
+      "read_pointer",
+      "off_by_one"
+    ],
+    "rtl": "reports\\mutants\\t02_fifo__rdata_offbyone.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 3,
+      "failures": [
+        "test_fill_drain_in_order: 第 0 个读出应为 1，实际 2（顺序错乱）\nassert 2 == (0 + 1)",
+        "test_full_discards_write: 脏数据混入队列：第 0 个应为 0x40，实际 0x41\nassert 65 == (64 + 0)",
+        "test_concurrent_rw_no_loss: 并发段弹出的应为 0..7，实际 [1, 2, 3, 4, 5, 6, 7, 8]\nassert [1, 2, 3, 4, 5, 6, ...] == [0, 1, 2, 3, 4, 5, ...]\n +  where [0, 1, 2, 3, 4, 5, ...] = list(range(0, 8))\n +    where range(0, 8) = range(8)"
+      ],
+      "passes": [],
+      "vcd": "tasks\\t02_fifo\\sim_build\\fifo16x8.fst",
+      "duration_s": 1.9927759000565857,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（505 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t03_uart_tx",
+    "bug_id": "msb_first",
+    "desc": "移位方向反了，高位先发",
+    "gt_tags": [
+      "bit_order",
+      "lsb_first"
+    ],
+    "rtl": "reports\\mutants\\t03_uart_tx__msb_first.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 2,
+      "failures": [
+        "test_bit_width_accumulated: 0x00 的低电平应持续 3906 周期（9 个位宽），实际 434（检查波特率分频）\nassert 3472 <= 2\n +  where 3472 = abs((434 - 3906))",
+        "test_back_to_back_and_busy: 帧数据应为 0xA3，实际 0x8B（采样位序 [1, 1, 0, 1, 0, 0, 0, 1]，检查 LSB first 与起始/停止位）\nassert 139 == 163"
+      ],
+      "passes": [
+        "test_frame_format_lsb_first"
+      ],
+      "vcd": "tasks\\t03_uart_tx\\sim_build\\uart_tx.fst",
+      "duration_s": 1.913154299953021,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（104 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t03_uart_tx",
+    "bug_id": "baud_offbyone",
+    "desc": "位宽多一拍（分频比较差一）",
+    "gt_tags": [
+      "baud_rate",
+      "off_by_one"
+    ],
+    "rtl": "reports\\mutants\\t03_uart_tx__baud_offbyone.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_bit_width_accumulated: 0x00 的低电平应持续 3906 周期（9 个位宽），实际 3914（检查波特率分频）\nassert 8 <= 2\n +  where 8 = abs((3914 - 3906))"
+      ],
+      "passes": [
+        "test_frame_format_lsb_first",
+        "test_back_to_back_and_busy"
+      ],
+      "vcd": "tasks\\t03_uart_tx\\sim_build\\uart_tx.fst",
+      "duration_s": 2.1756255000364035,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（102 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t03_uart_tx",
+    "bug_id": "start_bit_missing",
+    "desc": "起始位没拉低",
+    "gt_tags": [
+      "start_bit",
+      "frame_format"
+    ],
+    "rtl": "reports\\mutants\\t03_uart_tx__start_bit_missing.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 3,
+      "failures": [
+        "test_frame_format_lsb_first: 超时：未检测到起始位（tx 一直为高）",
+        "test_bit_width_accumulated: 超时：未检测到起始位（tx 一直为高）",
+        "test_back_to_back_and_busy: 超时：未检测到起始位（tx 一直为高）"
+      ],
+      "passes": [],
+      "vcd": "tasks\\t03_uart_tx\\sim_build\\uart_tx.fst",
+      "duration_s": 1.7489907999988645,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（101 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t03_uart_tx",
+    "bug_id": "busy_stuck",
+    "desc": "停止位后 busy 不放低，发不出第二帧",
+    "gt_tags": [
+      "handshake",
+      "busy_flag"
+    ],
+    "rtl": "reports\\mutants\\t03_uart_tx__busy_stuck.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_back_to_back_and_busy: 停止位结束后 busy 必须拉低\nassert Logic('1') == 0\n +  where Logic('1') = LogicObject(uart_tx.busy).value\n +    where LogicObject(uart_tx.busy) = HierarchyObject(uart_tx with definition uart_tx (at candidate.v)).busy"
+      ],
+      "passes": [
+        "test_frame_format_lsb_first",
+        "test_bit_width_accumulated"
+      ],
+      "vcd": "tasks\\t03_uart_tx\\sim_build\\uart_tx.fst",
+      "duration_s": 2.2404151000082493,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（100 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t04_uart_rx",
+    "bug_id": "msb_first",
+    "desc": "存位索引镜像，收出来的字节位序反",
+    "gt_tags": [
+      "bit_order",
+      "lsb_first"
+    ],
+    "rtl": "reports\\mutants\\t04_uart_rx__msb_first.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 2,
+      "failures": [
+        "test_frame_lsb_first_and_pulse: 接收数据应为 0x55，实际 0xAA（检查 LSB first 位序）\nassert 170 == 85\n +  where 170 = int(LogicArray('10101010', Range(7, 'downto', 0)))\n +    where LogicArray('10101010', Range(7, 'downto', 0)) = PackedObject(uart_rx.data).value\n +      where PackedObject(uart_rx.data) = HierarchyObject(uart_rx with definition uart_rx (at candidate.v)).data",
+        "test_back_to_back: 第二帧应为 0xA3，实际 0xC5\nassert 197 == 163\n +  where 197 = int(LogicArray('11000101', Range(7, 'downto', 0)))\n +    where LogicArray('11000101', Range(7, 'downto', 0)) = PackedObject(uart_rx.data).value\n +      where PackedObject(uart_rx.data) = HierarchyObject(uart_rx with definition uart_rx (at candidate.v)).data"
+      ],
+      "passes": [
+        "test_glitch_rejected",
+        "test_bad_stop_no_valid",
+        "test_frame_duration"
+      ],
+      "vcd": "tasks\\t04_uart_rx\\sim_build\\uart_rx.fst",
+      "duration_s": 2.8724477000068873,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（291 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t04_uart_rx",
+    "bug_id": "baud_half",
+    "desc": "数据位分频比较减半（采样率翻倍）",
+    "gt_tags": [
+      "baud_rate",
+      "off_by_one"
+    ],
+    "rtl": "reports\\mutants\\t04_uart_rx__baud_half.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 5,
+      "failures": [
+        "test_frame_lsb_first_and_pulse: 接收数据应为 0x55，实际 0x33（检查 LSB first 位序）\nassert 51 == 85\n +  where 51 = int(LogicArray('00110011', Range(7, 'downto', 0)))\n +    where LogicArray('00110011', Range(7, 'downto', 0)) = PackedObject(uart_rx.data).value\n +      where PackedObject(uart_rx.data) = HierarchyObject(uart_rx with definition uart_rx (at candidate.v)).data",
+        "test_back_to_back: 第二帧应为 0xA3，实际 0x30\nassert 48 == 163\n +  where 48 = int(LogicArray('00110000', Range(7, 'downto', 0)))\n +    where LogicArray('00110000', Range(7, 'downto', 0)) = PackedObject(uart_rx.data).value\n +      where PackedObject(uart_rx.data) = HierarchyObject(uart_rx with definition uart_rx (at candidate.v)).data",
+        "test_glitch_rejected: 接收数据应为 0x3C，实际 0xF0\nassert 240 == 60\n +  where 240 = int(LogicArray('11110000', Range(7, 'downto', 0)))\n +    where LogicArray('11110000', Range(7, 'downto', 0)) = PackedObject(uart_rx.data).value\n +      where PackedObject(uart_rx.data) = HierarchyObject(uart_rx with definition uart_rx (at candidate.v)).data",
+        "test_bad_stop_no_valid: 停止位=0 的坏帧被误收（停止位检查缺失）\nassert Logic('1') == 0\n +  where Logic('1') = LogicObject(uart_rx.data_valid).value\n +    where LogicObject(uart_rx.data_valid) = HierarchyObject(uart_rx with definition uart_rx (at candidate.v)).data_valid",
+        "test_frame_duration: 整帧接收时长应约 9.5 个位宽，实际 11.01 个位宽（检查波特率分频）\nassert 1.505760368663589 <= 0.1\n +  where 1.505760368663589 = abs((11.005760368663589 - 9.5))"
+      ],
+      "passes": [],
+      "vcd": "tasks\\t04_uart_rx\\sim_build\\uart_rx.fst",
+      "duration_s": 2.5886348000494763,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（292 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 5 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t04_uart_rx",
+    "bug_id": "stop_ignore",
+    "desc": "停止位不检查，坏帧也收",
+    "gt_tags": [
+      "stop_bit",
+      "frame_format"
+    ],
+    "rtl": "reports\\mutants\\t04_uart_rx__stop_ignore.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 4,
+      "failed": 1,
+      "failures": [
+        "test_bad_stop_no_valid: 停止位=0 的坏帧被误收（停止位检查缺失）\nassert Logic('1') == 0\n +  where Logic('1') = LogicObject(uart_rx.data_valid).value\n +    where LogicObject(uart_rx.data_valid) = HierarchyObject(uart_rx with definition uart_rx (at candidate.v)).data_valid"
+      ],
+      "passes": [
+        "test_frame_lsb_first_and_pulse",
+        "test_back_to_back",
+        "test_glitch_rejected",
+        "test_frame_duration"
+      ],
+      "vcd": "tasks\\t04_uart_rx\\sim_build\\uart_rx.fst",
+      "duration_s": 2.5664473000215366,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（288 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "4 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t04_uart_rx",
+    "bug_id": "valid_stuck",
+    "desc": "data_valid 保持高不放低",
+    "gt_tags": [
+      "valid_pulse",
+      "handshake"
+    ],
+    "rtl": "reports\\mutants\\t04_uart_rx__valid_stuck.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 4,
+      "failed": 1,
+      "failures": [
+        "test_frame_lsb_first_and_pulse: data_valid 应为单周期脉冲，实际保持高电平（未释放）\nassert Logic('1') == 0\n +  where Logic('1') = LogicObject(uart_rx.data_valid).value\n +    where LogicObject(uart_rx.data_valid) = HierarchyObject(uart_rx with definition uart_rx (at candidate.v)).data_valid"
+      ],
+      "passes": [
+        "test_back_to_back",
+        "test_glitch_rejected",
+        "test_bad_stop_no_valid",
+        "test_frame_duration"
+      ],
+      "vcd": "tasks\\t04_uart_rx\\sim_build\\uart_rx.fst",
+      "duration_s": 2.7454990999540314,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（289 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "4 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t05_spi_master",
+    "bug_id": "cpha_wrong",
+    "desc": "miso 改到下降沿采样（CPHA 错）",
+    "gt_tags": [
+      "spi_mode",
+      "cpha"
+    ],
+    "rtl": "reports\\mutants\\t05_spi_master__cpha_wrong.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 2,
+      "failures": [
+        "test_mode0_msb_first: rx_data 应为 0x3C，实际 0x78（检查 SPI mode 采样沿）\nassert 120 == 60\n +  where 120 = int(LogicArray('01111000', Range(7, 'downto', 0)))\n +    where LogicArray('01111000', Range(7, 'downto', 0)) = PackedObject(spi_master.rx_data).value\n +      where PackedObject(spi_master.rx_data) = HierarchyObject(spi_master with definition spi_master (at candidate.v)).rx_data",
+        "test_back_to_back: 第二帧 rx_data 应为 0xF0，实际 0xE0\nassert 224 == 240\n +  where 224 = int(LogicArray('11100000', Range(7, 'downto', 0)))\n +    where LogicArray('11100000', Range(7, 'downto', 0)) = PackedObject(spi_master.rx_data).value\n +      where PackedObject(spi_master.rx_data) = HierarchyObject(spi_master with definition spi_master (at candidate.v)).rx_data"
+      ],
+      "passes": [
+        "test_cs_frame_and_done_pulse"
+      ],
+      "vcd": "tasks\\t05_spi_master\\sim_build\\spi_master.fst",
+      "duration_s": 1.6674491999438033,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（132 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t05_spi_master",
+    "bug_id": "msb_first",
+    "desc": "mosi 改成 LSB first 发出",
+    "gt_tags": [
+      "bit_order",
+      "msb_first"
+    ],
+    "rtl": "reports\\mutants\\t05_spi_master__msb_first.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 2,
+      "failures": [
+        "test_mode0_msb_first: mosi 应 MSB first 发出 0x96，实际 0x34（检查 MSB first 位序）\nassert 52 == 150",
+        "test_back_to_back: 第一帧 mosi 应为 0x96，实际 0x34\nassert 52 == 150"
+      ],
+      "passes": [
+        "test_cs_frame_and_done_pulse"
+      ],
+      "vcd": "tasks\\t05_spi_master\\sim_build\\spi_master.fst",
+      "duration_s": 1.7742653000168502,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（131 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t05_spi_master",
+    "bug_id": "cs_stuck",
+    "desc": "收尾 cs_n 不释放",
+    "gt_tags": [
+      "cs_flag",
+      "handshake"
+    ],
+    "rtl": "reports\\mutants\\t05_spi_master__cs_stuck.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 2,
+      "failures": [
+        "test_cs_frame_and_done_pulse: 传输结束 cs_n 未释放\nassert Logic('0') == 1\n +  where Logic('0') = LogicObject(spi_master.cs_n).value\n +    where LogicObject(spi_master.cs_n) = HierarchyObject(spi_master with definition spi_master (at candidate.v)).cs_n",
+        "test_back_to_back: 请求前 cs_n 未释放（上一帧未收尾）\nassert Logic('0') == 1\n +  where Logic('0') = LogicObject(spi_master.cs_n).value\n +    where LogicObject(spi_master.cs_n) = HierarchyObject(spi_master with definition spi_master (at candidate.v)).cs_n"
+      ],
+      "passes": [
+        "test_mode0_msb_first"
+      ],
+      "vcd": "tasks\\t05_spi_master\\sim_build\\spi_master.fst",
+      "duration_s": 1.8065719000296667,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（129 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t05_spi_master",
+    "bug_id": "done_missing",
+    "desc": "done 从不脉冲",
+    "gt_tags": [
+      "done_flag",
+      "handshake"
+    ],
+    "rtl": "reports\\mutants\\t05_spi_master__done_missing.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 2,
+      "failures": [
+        "test_mode0_msb_first: done 从未脉冲（传输未收尾）\nassert Logic('0') == 1\n +  where Logic('0') = LogicObject(spi_master.done).value\n +    where LogicObject(spi_master.done) = HierarchyObject(spi_master with definition spi_master (at candidate.v)).done",
+        "test_cs_frame_and_done_pulse: done 从未脉冲（传输未收尾）\nassert Logic('0') == 1\n +  where Logic('0') = LogicObject(spi_master.done).value\n +    where LogicObject(spi_master.done) = HierarchyObject(spi_master with definition spi_master (at candidate.v)).done"
+      ],
+      "passes": [
+        "test_back_to_back"
+      ],
+      "vcd": "tasks\\t05_spi_master\\sim_build\\spi_master.fst",
+      "duration_s": 1.7567782999249175,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（128 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t06_pwm",
+    "bug_id": "duty_offbyone",
+    "desc": "高电平判定用 <= （每周期多一拍）",
+    "gt_tags": [
+      "duty_cycle",
+      "off_by_one"
+    ],
+    "rtl": "reports\\mutants\\t06_pwm__duty_offbyone.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 4,
+      "failures": [
+        "test_duty_25pct: duty=64 两周期高电平数应为 128，实际 130（检查占空比比较）\nassert 130 == 128",
+        "test_duty_extremes: duty=0 应全低，实际高电平 1 拍\nassert 1 == 0",
+        "test_en_gating: en=1 后 duty=200 高电平数应为 200，实际 201\nassert 201 == 200",
+        "test_polarity_duty1: duty=1 输出应几乎全低，实际高电平 4 拍（极性接反）\nassert 4 == 2"
+      ],
+      "passes": [],
+      "vcd": "tasks\\t06_pwm\\sim_build\\pwm.fst",
+      "duration_s": 1.7260311999125406,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（63 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 4 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t06_pwm",
+    "bug_id": "period_short",
+    "desc": "计数器 254 钳位回绕（周期 255）",
+    "gt_tags": [
+      "period",
+      "boundary"
+    ],
+    "rtl": "reports\\mutants\\t06_pwm__period_short.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 3,
+      "failures": [
+        "test_duty_25pct: duty=64 两周期高电平数应为 128，实际 130（检查占空比比较）\nassert 130 == 128",
+        "test_duty_extremes: duty=255 高电平数应为 255，实际 256（检查周期与占空比）\nassert 256 == 255",
+        "test_en_gating: en=1 后 duty=200 高电平数应为 200，实际 201\nassert 201 == 200"
+      ],
+      "passes": [
+        "test_polarity_duty1"
+      ],
+      "vcd": "tasks\\t06_pwm\\sim_build\\pwm.fst",
+      "duration_s": 1.8352378000272438,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（78 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t06_pwm",
+    "bug_id": "en_ignored",
+    "desc": "使能没门控到输出级",
+    "gt_tags": [
+      "enable",
+      "condition_missing"
+    ],
+    "rtl": "reports\\mutants\\t06_pwm__en_ignored.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_en_gating: en=0 时 pwm_out 必须恒低，实际高电平 128 拍（使能未门控）\nassert 128 == 0"
+      ],
+      "passes": [
+        "test_duty_25pct",
+        "test_duty_extremes",
+        "test_polarity_duty1"
+      ],
+      "vcd": "tasks\\t06_pwm\\sim_build\\pwm.fst",
+      "duration_s": 1.7582048999611288,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（62 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t06_pwm",
+    "bug_id": "polarity_inv",
+    "desc": "输出极性接反",
+    "gt_tags": [
+      "polarity",
+      "inverted"
+    ],
+    "rtl": "reports\\mutants\\t06_pwm__polarity_inv.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 4,
+      "failures": [
+        "test_duty_25pct: duty=64 两周期高电平数应为 128，实际 384（检查占空比比较）\nassert 384 == 128",
+        "test_duty_extremes: duty=0 应全低，实际高电平 256 拍\nassert 256 == 0",
+        "test_en_gating: en=1 后 duty=200 高电平数应为 200，实际 56\nassert 56 == 200",
+        "test_polarity_duty1: duty=1 输出应几乎全低，实际高电平 510 拍（极性接反）\nassert 510 == 2"
+      ],
+      "passes": [],
+      "vcd": "tasks\\t06_pwm\\sim_build\\pwm.fst",
+      "duration_s": 1.7750777000328526,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（63 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 4 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t07_debounce",
+    "bug_id": "threshold_half",
+    "desc": "稳定阈值减半",
+    "gt_tags": [
+      "debounce",
+      "threshold"
+    ],
+    "rtl": "reports\\mutants\\t07_debounce__threshold_half.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_press_latency: 消抖延迟应约 16 拍（含同步链），实际 11 拍（检查消抖阈值）\nassert (16 - 2) <= 11"
+      ],
+      "passes": [
+        "test_glitch_rejected",
+        "test_release_with_glitch"
+      ],
+      "vcd": "tasks\\t07_debounce\\sim_build\\debounce.fst",
+      "duration_s": 1.7982779999729246,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（52 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t07_debounce",
+    "bug_id": "no_debounce",
+    "desc": "同步后直接跟随，无消抖",
+    "gt_tags": [
+      "debounce",
+      "glitch"
+    ],
+    "rtl": "reports\\mutants\\t07_debounce__no_debounce.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 3,
+      "failures": [
+        "test_glitch_rejected: 毛刺改变了 btn_out（消抖缺失或阈值过短）\nassert Logic('1') == 0\n +  where Logic('1') = LogicObject(debounce.btn_out).value\n +    where LogicObject(debounce.btn_out) = HierarchyObject(debounce with definition debounce (at candidate.v)).btn_out",
+        "test_press_latency: 消抖延迟应约 16 拍（含同步链），实际 4 拍（检查消抖阈值）\nassert (16 - 2) <= 4",
+        "test_release_with_glitch: 释放期回跳把 btn_out 抬回（计数未清零）\nassert Logic('0') == 1\n +  where Logic('0') = LogicObject(debounce.btn_out).value\n +    where LogicObject(debounce.btn_out) = HierarchyObject(debounce with definition debounce (at candidate.v)).btn_out"
+      ],
+      "passes": [],
+      "vcd": "tasks\\t07_debounce\\sim_build\\debounce.fst",
+      "duration_s": 1.651999399997294,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（3 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t07_debounce",
+    "bug_id": "cnt_no_clear",
+    "desc": "输入回跳时计数不清零",
+    "gt_tags": [
+      "debounce",
+      "glitch"
+    ],
+    "rtl": "reports\\mutants\\t07_debounce__cnt_no_clear.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_glitch_rejected: 毛刺改变了 btn_out（消抖缺失或阈值过短）\nassert Logic('1') == 0\n +  where Logic('1') = LogicObject(debounce.btn_out).value\n +    where LogicObject(debounce.btn_out) = HierarchyObject(debounce with definition debounce (at candidate.v)).btn_out"
+      ],
+      "passes": [
+        "test_press_latency",
+        "test_release_with_glitch"
+      ],
+      "vcd": "tasks\\t07_debounce\\sim_build\\debounce.fst",
+      "duration_s": 1.5994257000274956,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（42 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t07_debounce",
+    "bug_id": "output_latch",
+    "desc": "输出级改成组合漏 else（推断 latch）",
+    "gt_tags": [
+      "latch",
+      "synth_latch"
+    ],
+    "rtl": "reports\\mutants\\t07_debounce__output_latch.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 3,
+      "failures": [
+        "test_glitch_rejected: 复位期间 btn_out 必须为 0\nassert Logic('X') == 0\n +  where Logic('X') = LogicObject(debounce.btn_out).value\n +    where LogicObject(debounce.btn_out) = HierarchyObject(debounce with definition debounce (at candidate.v)).btn_out",
+        "test_press_latency: 复位期间 btn_out 必须为 0\nassert Logic('X') == 0\n +  where Logic('X') = LogicObject(debounce.btn_out).value\n +    where LogicObject(debounce.btn_out) = HierarchyObject(debounce with definition debounce (at candidate.v)).btn_out",
+        "test_release_with_glitch: 复位期间 btn_out 必须为 0\nassert Logic('X') == 0\n +  where Logic('X') = LogicObject(debounce.btn_out).value\n +    where LogicObject(debounce.btn_out) = HierarchyObject(debounce with definition debounce (at candidate.v)).btn_out",
+        "[synth] Latch inferred for signal `\\debounce.\\btn_out' from process `\\debounce.$proc$candidate.v:18$3': $auto$proc_dlatch.cc:427:proc_dlatch$18"
+      ],
+      "passes": [],
+      "vcd": "tasks\\t07_debounce\\sim_build\\debounce.fst",
+      "duration_s": 1.8443670000415295,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": false,
+          "skipped": false,
+          "detail": "Latch inferred for signal `\\debounce.\\btn_out' from process `\\debounce.$proc$candidate.v:18$3': $auto$proc_dlatch.cc:427:proc_dlatch$18",
+          "issues": [
+            "Latch inferred for signal `\\debounce.\\btn_out' from process `\\debounce.$proc$candidate.v:18$3': $auto$proc_dlatch.cc:427:proc_dlatch$18"
+          ]
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t08_seq_detect",
+    "bug_id": "overlap_wrong",
+    "desc": "匹配后状态归零（漏重叠匹配）",
+    "gt_tags": [
+      "overlap",
+      "state_transition"
+    ],
+    "rtl": "reports\\mutants\\t08_seq_detect__overlap_wrong.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_overlap_matches: 重叠匹配应计 2 次，实际 1（检查重叠状态回退）\nassert 1 == 2"
+      ],
+      "passes": [
+        "test_single_match",
+        "test_no_false_match",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t08_seq_detect\\sim_build\\seq_detect.fst",
+      "duration_s": 1.7587894999887794,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（17 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t08_seq_detect",
+    "bug_id": "state_skip",
+    "desc": "S2 遇 1 错跳 S1（漏单次匹配）",
+    "gt_tags": [
+      "fsm_transition",
+      "state_skip"
+    ],
+    "rtl": "reports\\mutants\\t08_seq_detect__state_skip.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 3,
+      "failures": [
+        "test_single_match: 应产生 1 个 detect 脉冲，实际 0（检查状态转移）\nassert 0 == 1",
+        "test_overlap_matches: 重叠匹配应计 2 次，实际 0（检查重叠状态回退）\nassert 0 == 2",
+        "test_async_reset_immediate: 流 1011 后 detect 应脉冲（前置条件）\nassert Logic('0') == 1\n +  where Logic('0') = LogicObject(seq_detect.detect).value\n +    where LogicObject(seq_detect.detect) = HierarchyObject(seq_detect with definition seq_detect (at candidate.v)).detect"
+      ],
+      "passes": [
+        "test_no_false_match"
+      ],
+      "vcd": "tasks\\t08_seq_detect\\sim_build\\seq_detect.fst",
+      "duration_s": 1.6753941000206396,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（8 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t08_seq_detect",
+    "bug_id": "detect_stuck",
+    "desc": "detect 保持高不放低",
+    "gt_tags": [
+      "valid_pulse",
+      "handshake"
+    ],
+    "rtl": "reports\\mutants\\t08_seq_detect__detect_stuck.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 2,
+      "failures": [
+        "test_single_match: detect 应为单周期脉冲，实际保持高（未释放）\nassert not (1 and 1)",
+        "test_overlap_matches: detect 应为单周期脉冲，实际保持高（未释放）\nassert not (1 and 1)"
+      ],
+      "passes": [
+        "test_no_false_match",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t08_seq_detect\\sim_build\\seq_detect.fst",
+      "duration_s": 1.9276669999817386,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（15 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t08_seq_detect",
+    "bug_id": "reset_missing",
+    "desc": "复位改成同步",
+    "gt_tags": [
+      "reset",
+      "async_reset_missing"
+    ],
+    "rtl": "reports\\mutants\\t08_seq_detect__reset_missing.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_async_reset_immediate: 复位必须立即清零 detect（异步复位缺失）\nassert Logic('1') == 0\n +  where Logic('1') = LogicObject(seq_detect.detect).value\n +    where LogicObject(seq_detect.detect) = HierarchyObject(seq_detect with definition seq_detect (at candidate.v)).detect"
+      ],
+      "passes": [
+        "test_single_match",
+        "test_overlap_matches",
+        "test_no_false_match"
+      ],
+      "vcd": "tasks\\t08_seq_detect\\sim_build\\seq_detect.fst",
+      "duration_s": 1.4918891000561416,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（17 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t09_edge_detect",
+    "bug_id": "rise_fall_swap",
+    "desc": "升/降沿输出接反",
+    "gt_tags": [
+      "polarity",
+      "inverted"
+    ],
+    "rtl": "reports\\mutants\\t09_edge_detect__rise_fall_swap.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 3,
+      "failures": [
+        "test_rise_one_cycle: 上升沿未检出（rise 恒 0，检查极性/方向）\nassert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(edge_detect.rise).value\n +      where LogicObject(edge_detect.rise) = HierarchyObject(edge_detect with definition edge_detect (at candidate.v)).rise",
+        "test_fall_one_cycle: 下降沿未检出（fall 恒 0）\nassert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(edge_detect.fall).value\n +      where LogicObject(edge_detect.fall) = HierarchyObject(edge_detect with definition edge_detect (at candidate.v)).fall",
+        "test_async_reset_immediate: 复位必须清打拍寄存器：释放后应重新检出上升沿（异步复位缺失）\nassert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(edge_detect.rise).value\n +      where LogicObject(edge_detect.rise) = HierarchyObject(edge_detect with definition edge_detect (at candidate.v)).rise"
+      ],
+      "passes": [
+        "test_no_false_edge"
+      ],
+      "vcd": "tasks\\t09_edge_detect\\sim_build\\edge_detect.fst",
+      "duration_s": 1.6900133999297395,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（5 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t09_edge_detect",
+    "bug_id": "rise_sticky",
+    "desc": "rise 置位后不清零（脉冲变电平）",
+    "gt_tags": [
+      "valid_pulse",
+      "handshake"
+    ],
+    "rtl": "reports\\mutants\\t09_edge_detect__rise_sticky.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 3,
+      "failures": [
+        "test_rise_one_cycle: 上升沿未检出（rise 恒 0，检查极性/方向）\nassert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(edge_detect.rise).value\n +      where LogicObject(edge_detect.rise) = HierarchyObject(edge_detect with definition edge_detect (at candidate.v)).rise",
+        "test_no_false_edge: 电平保持期间出现 8 个假脉冲（打拍寄存器缺失或接错）\nassert 8 == 0",
+        "test_async_reset_immediate: 复位必须清打拍寄存器：释放后应重新检出上升沿（异步复位缺失）\nassert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(edge_detect.rise).value\n +      where LogicObject(edge_detect.rise) = HierarchyObject(edge_detect with definition edge_detect (at candidate.v)).rise"
+      ],
+      "passes": [
+        "test_fall_one_cycle"
+      ],
+      "vcd": "tasks\\t09_edge_detect\\sim_build\\edge_detect.fst",
+      "duration_s": 1.6102826000424102,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（5 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t09_edge_detect",
+    "bug_id": "sync_reset_only",
+    "desc": "复位改成同步",
+    "gt_tags": [
+      "reset",
+      "async_reset_missing"
+    ],
+    "rtl": "reports\\mutants\\t09_edge_detect__sync_reset_only.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_async_reset_immediate: 复位必须清打拍寄存器：释放后应重新检出上升沿（异步复位缺失）\nassert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(edge_detect.rise).value\n +      where LogicObject(edge_detect.rise) = HierarchyObject(edge_detect with definition edge_detect (at candidate.v)).rise"
+      ],
+      "passes": [
+        "test_rise_one_cycle",
+        "test_fall_one_cycle",
+        "test_no_false_edge"
+      ],
+      "vcd": "tasks\\t09_edge_detect\\sim_build\\edge_detect.fst",
+      "duration_s": 1.7628438000101596,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（5 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t09_edge_detect",
+    "bug_id": "fall_missing",
+    "desc": "降沿输出恒 0",
+    "gt_tags": [
+      "edge_missing",
+      "fall"
+    ],
+    "rtl": "reports\\mutants\\t09_edge_detect__fall_missing.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_fall_one_cycle: 下降沿未检出（fall 恒 0）\nassert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(edge_detect.fall).value\n +      where LogicObject(edge_detect.fall) = HierarchyObject(edge_detect with definition edge_detect (at candidate.v)).fall"
+      ],
+      "passes": [
+        "test_rise_one_cycle",
+        "test_no_false_edge",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t09_edge_detect\\sim_build\\edge_detect.fst",
+      "duration_s": 1.6578501999611035,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（3 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t10_gray_counter",
+    "bug_id": "binary_not_gray",
+    "desc": "输出二进制而非格雷码",
+    "gt_tags": [
+      "gray_code"
+    ],
+    "rtl": "reports\\mutants\\t10_gray_counter__binary_not_gray.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_gray_sequence: Gray 序列第 2 步错：期望 3，实际 2（Gray 码转换错）\nassert 2 == 3"
+      ],
+      "passes": [
+        "test_en_hold",
+        "test_wrap",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t10_gray_counter\\sim_build\\gray_counter.fst",
+      "duration_s": 1.6916434000013396,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（10 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t10_gray_counter",
+    "bug_id": "en_ignored",
+    "desc": "使能被忽略，恒计数",
+    "gt_tags": [
+      "enable",
+      "condition_missing"
+    ],
+    "rtl": "reports\\mutants\\t10_gray_counter__en_ignored.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_en_hold: en=0 时 gray 必须保持（使能未门控）\nassert 5 == 7\n +  where 5 = int(LogicArray('0101', Range(3, 'downto', 0)))\n +    where LogicArray('0101', Range(3, 'downto', 0)) = PackedObject(gray_counter.gray).value\n +      where PackedObject(gray_counter.gray) = HierarchyObject(gray_counter with definition gray_counter (at candidate.v)).gray"
+      ],
+      "passes": [
+        "test_gray_sequence",
+        "test_wrap",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t10_gray_counter\\sim_build\\gray_counter.fst",
+      "duration_s": 1.72124199999962,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（12 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t10_gray_counter",
+    "bug_id": "sync_reset_only",
+    "desc": "复位改成同步",
+    "gt_tags": [
+      "reset",
+      "async_reset_missing"
+    ],
+    "rtl": "reports\\mutants\\t10_gray_counter__sync_reset_only.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 2,
+      "failures": [
+        "test_wrap: 复位期间 gray 必须为 0\nassert 7 == 0\n +  where 7 = int(LogicArray('0111', Range(3, 'downto', 0)))\n +    where LogicArray('0111', Range(3, 'downto', 0)) = PackedObject(gray_counter.gray).value\n +      where PackedObject(gray_counter.gray) = HierarchyObject(gray_counter with definition gray_counter (at candidate.v)).gray",
+        "test_async_reset_immediate: 复位必须立即清零 gray（异步复位缺失）\nassert 4 == 0\n +  where 4 = int(LogicArray('0100', Range(3, 'downto', 0)))\n +    where LogicArray('0100', Range(3, 'downto', 0)) = PackedObject(gray_counter.gray).value\n +      where PackedObject(gray_counter.gray) = HierarchyObject(gray_counter with definition gray_counter (at candidate.v)).gray"
+      ],
+      "passes": [
+        "test_gray_sequence",
+        "test_en_hold"
+      ],
+      "vcd": "tasks\\t10_gray_counter\\sim_build\\gray_counter.fst",
+      "duration_s": 1.6354604000225663,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（12 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t10_gray_counter",
+    "bug_id": "saturate_no_wrap",
+    "desc": "到 15 饱和而非回绕",
+    "gt_tags": [
+      "wrap",
+      "boundary"
+    ],
+    "rtl": "reports\\mutants\\t10_gray_counter__saturate_no_wrap.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 2,
+      "failures": [
+        "test_gray_sequence: Gray 序列第 16 步错：期望 0，实际 8（Gray 码转换错）\nassert 8 == 0",
+        "test_wrap: 16 拍后应回绕到 0（检查回绕是否被钳位）\nassert 8 == 0\n +  where 8 = int(LogicArray('1000', Range(3, 'downto', 0)))\n +    where LogicArray('1000', Range(3, 'downto', 0)) = PackedObject(gray_counter.gray).value\n +      where PackedObject(gray_counter.gray) = HierarchyObject(gray_counter with definition gray_counter (at candidate.v)).gray"
+      ],
+      "passes": [
+        "test_en_hold",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t10_gray_counter\\sim_build\\gray_counter.fst",
+      "duration_s": 1.8236657000379637,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（18 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t11_clk_div",
+    "bug_id": "div_offbyone",
+    "desc": "翻转条件错→周期 8 拍（分频差一）",
+    "gt_tags": [
+      "period",
+      "boundary"
+    ],
+    "rtl": "reports\\mutants\\t11_clk_div__div_offbyone.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_period_and_duty: 检查周期应为 4 个 clk，实际上升沿间隔 [8, 8, 8]\nassert ([8, 8, 8] and False)\n +  where False = all(<generator object test_period_and_duty.<locals>.<genexpr> at 0x000001A5DD1D5D80>)"
+      ],
+      "passes": [
+        "test_en_freeze",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t11_clk_div\\sim_build\\clk_div.fst",
+      "duration_s": 1.6172030000016093,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（8 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t11_clk_div",
+    "bug_id": "duty_wrong",
+    "desc": "高电平 3 拍低 1 拍（占空比 75%）",
+    "gt_tags": [
+      "duty_cycle",
+      "off_by_one"
+    ],
+    "rtl": "reports\\mutants\\t11_clk_div__duty_wrong.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_period_and_duty: 32 拍高电平应 16 拍，实际 24（检查占空比）\nassert 24 == 16"
+      ],
+      "passes": [
+        "test_en_freeze",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t11_clk_div\\sim_build\\clk_div.fst",
+      "duration_s": 1.6196073000319302,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（6 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t11_clk_div",
+    "bug_id": "sync_reset_only",
+    "desc": "复位改成同步",
+    "gt_tags": [
+      "reset",
+      "async_reset_missing"
+    ],
+    "rtl": "reports\\mutants\\t11_clk_div__sync_reset_only.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_async_reset_immediate: 复位期间 clk_out 必须为低\nassert 1 == 0\n +  where 1 = int(Logic('1'))\n +    where Logic('1') = LogicObject(clk_div.clk_out).value\n +      where LogicObject(clk_div.clk_out) = HierarchyObject(clk_div with definition clk_div (at candidate.v)).clk_out"
+      ],
+      "passes": [
+        "test_period_and_duty",
+        "test_en_freeze"
+      ],
+      "vcd": "tasks\\t11_clk_div\\sim_build\\clk_div.fst",
+      "duration_s": 1.7379005000693724,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（5 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t11_clk_div",
+    "bug_id": "en_ignored",
+    "desc": "使能被忽略，输出不冻结",
+    "gt_tags": [
+      "enable",
+      "condition_missing"
+    ],
+    "rtl": "reports\\mutants\\t11_clk_div__en_ignored.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_en_freeze: en=0 时 clk_out 必须冻结（使能未门控）\nassert 0 == 1\n +  where 0 = int(Logic('0'))\n +    where Logic('0') = LogicObject(clk_div.clk_out).value\n +      where LogicObject(clk_div.clk_out) = HierarchyObject(clk_div with definition clk_div (at candidate.v)).clk_out"
+      ],
+      "passes": [
+        "test_period_and_duty",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t11_clk_div\\sim_build\\clk_div.fst",
+      "duration_s": 1.68921430001501,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（4 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t12_arbiter",
+    "bug_id": "priority_reverse",
+    "desc": "优先级链反序（req3 最高）",
+    "gt_tags": [
+      "priority"
+    ],
+    "rtl": "reports\\mutants\\t12_arbiter__priority_reverse.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_priority: req=0,3 同时请求应授 req[0]，实际 grant=1000（优先级错）\nassert 8 == (1 << 0)"
+      ],
+      "passes": [
+        "test_onehot",
+        "test_no_req",
+        "test_valid_follows"
+      ],
+      "vcd": "tasks\\t12_arbiter\\sim_build\\arbiter.fst",
+      "duration_s": 1.790753799956292,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（9 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t12_arbiter",
+    "bug_id": "grant_multi",
+    "desc": "grant 直透 req（非独热）",
+    "gt_tags": [
+      "onehot"
+    ],
+    "rtl": "reports\\mutants\\t12_arbiter__grant_multi.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 2,
+      "failures": [
+        "test_onehot: req=0011 时 grant=0011 不是独热（grant 必须独热）\nassert (3 & (3 - 1)) == 0",
+        "test_priority: req=0,3 同时请求应授 req[0]，实际 grant=1001（优先级错）\nassert 9 == (1 << 0)"
+      ],
+      "passes": [
+        "test_no_req",
+        "test_valid_follows"
+      ],
+      "vcd": "tasks\\t12_arbiter\\sim_build\\arbiter.fst",
+      "duration_s": 1.6193093999754637,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（3 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t12_arbiter",
+    "bug_id": "req3_missing",
+    "desc": "漏判 req[3] 分支",
+    "gt_tags": [
+      "priority"
+    ],
+    "rtl": "reports\\mutants\\t12_arbiter__req3_missing.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_priority: 单请求 req[3] 应独热授权，实际 grant=0000（优先级错）\nassert (0 == (1 << 3))"
+      ],
+      "passes": [
+        "test_onehot",
+        "test_no_req",
+        "test_valid_follows"
+      ],
+      "vcd": "tasks\\t12_arbiter\\sim_build\\arbiter.fst",
+      "duration_s": 1.7133320999564603,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（5 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t12_arbiter",
+    "bug_id": "valid_stuck",
+    "desc": "grant_valid 恒 1",
+    "gt_tags": [
+      "valid_level"
+    ],
+    "rtl": "reports\\mutants\\t12_arbiter__valid_stuck.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 2,
+      "failures": [
+        "test_no_req: 无请求时 grant_valid 必须为 0\nassert 1 == 0",
+        "test_valid_follows: req=0000 时 grant_valid=1 与 grant=0000 不一致\nassert 1 == 0"
+      ],
+      "passes": [
+        "test_onehot",
+        "test_priority"
+      ],
+      "vcd": "tasks\\t12_arbiter\\sim_build\\arbiter.fst",
+      "duration_s": 1.6838071000529453,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（6 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t13_barrel_shift",
+    "bug_id": "shift_offbyone",
+    "desc": "左移量 +1（移位量差一）",
+    "gt_tags": [
+      "shift_amount"
+    ],
+    "rtl": "reports\\mutants\\t13_barrel_shift__shift_offbyone.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 3,
+      "failures": [
+        "test_dir: dir=0 逻辑移位期望 0x02，实际 0x04（移位方向极性反）\nassert 4 == 2",
+        "test_logical: 逻辑移位错：data=0x81 shamt=1 dir=0 期望 0x02，实际 0x04（检查移位量与补位）\nassert 4 == 2",
+        "test_zero_shift: shamt=0 应直通 0xa5，实际 0x4a（移位量差一）\nassert 74 == 165"
+      ],
+      "passes": [
+        "test_rotate"
+      ],
+      "vcd": "tasks\\t13_barrel_shift\\sim_build\\barrel_shift.fst",
+      "duration_s": 1.7439486000221223,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（179 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t13_barrel_shift",
+    "bug_id": "rot_fill_wrong",
+    "desc": "循环左移丢回补项（退化为逻辑左移）",
+    "gt_tags": [
+      "rotate"
+    ],
+    "rtl": "reports\\mutants\\t13_barrel_shift__rot_fill_wrong.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 3,
+      "failed": 1,
+      "failures": [
+        "test_rotate: 循环移位错：data=0x81 shamt=1 dir=0 期望 0x03，实际 0x02（循环回补错）\nassert 2 == 3"
+      ],
+      "passes": [
+        "test_dir",
+        "test_logical",
+        "test_zero_shift"
+      ],
+      "vcd": "tasks\\t13_barrel_shift\\sim_build\\barrel_shift.fst",
+      "duration_s": 1.7464363999897614,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（103 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "3 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t13_barrel_shift",
+    "bug_id": "dir_swap",
+    "desc": "dir 极性反（左右互换）",
+    "gt_tags": [
+      "polarity"
+    ],
+    "rtl": "reports\\mutants\\t13_barrel_shift__dir_swap.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 3,
+      "failures": [
+        "test_dir: dir=0 逻辑移位期望 0x02，实际 0x40（移位方向极性反）\nassert 64 == 2",
+        "test_logical: 逻辑移位错：data=0x81 shamt=1 dir=0 期望 0x02，实际 0x40（检查移位量与补位）\nassert 64 == 2",
+        "test_rotate: 循环移位错：data=0x81 shamt=1 dir=0 期望 0x03，实际 0xc0（循环回补错）\nassert 192 == 3"
+      ],
+      "passes": [
+        "test_zero_shift"
+      ],
+      "vcd": "tasks\\t13_barrel_shift\\sim_build\\barrel_shift.fst",
+      "duration_s": 1.790879699983634,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（145 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t13_barrel_shift",
+    "bug_id": "shr_arith",
+    "desc": "逻辑右移写成算术右移（符号位污染）",
+    "gt_tags": [
+      "shift_amount"
+    ],
+    "rtl": "reports\\mutants\\t13_barrel_shift__shr_arith.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 2,
+      "failures": [
+        "test_dir: dir=1 逻辑移位期望 0x40，实际 0xc0（移位方向极性反）\nassert 192 == 64",
+        "test_logical: 逻辑移位错：data=0x81 shamt=1 dir=1 期望 0x40，实际 0xc0（检查移位量与补位）\nassert 192 == 64"
+      ],
+      "passes": [
+        "test_rotate",
+        "test_zero_shift"
+      ],
+      "vcd": "tasks\\t13_barrel_shift\\sim_build\\barrel_shift.fst",
+      "duration_s": 2.121388499974273,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（153 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t14_lfsr",
+    "bug_id": "tap_wrong",
+    "desc": "反馈 taps 错（q[6] 替 q[5]）",
+    "gt_tags": [
+      "lfsr_taps"
+    ],
+    "rtl": "reports\\mutants\\t14_lfsr__tap_wrong.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_sequence: LFSR 序列第 5 步错：期望 0x47，实际 0x46（检查多项式 taps）\nassert 70 == 71"
+      ],
+      "passes": [
+        "test_en_hold",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t14_lfsr\\sim_build\\lfsr.fst",
+      "duration_s": 1.461297299945727,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（11 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t14_lfsr",
+    "bug_id": "seed_zero",
+    "desc": "复位装全 0（LFSR 锁死）",
+    "gt_tags": [
+      "lfsr_seed"
+    ],
+    "rtl": "reports\\mutants\\t14_lfsr__seed_zero.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 3,
+      "failures": [
+        "test_sequence: 复位种子错：q 应为 0x01（种子装错）\nassert 0 == 1\n +  where 0 = int(LogicArray('00000000', Range(7, 'downto', 0)))\n +    where LogicArray('00000000', Range(7, 'downto', 0)) = PackedObject(lfsr.q).value\n +      where PackedObject(lfsr.q) = HierarchyObject(lfsr with definition lfsr (at candidate.v)).q",
+        "test_en_hold: 复位种子错：q 应为 0x01（种子装错）\nassert 0 == 1\n +  where 0 = int(LogicArray('00000000', Range(7, 'downto', 0)))\n +    where LogicArray('00000000', Range(7, 'downto', 0)) = PackedObject(lfsr.q).value\n +      where PackedObject(lfsr.q) = HierarchyObject(lfsr with definition lfsr (at candidate.v)).q",
+        "test_async_reset_immediate: 复位种子错：q 应为 0x01（种子装错）\nassert 0 == 1\n +  where 0 = int(LogicArray('00000000', Range(7, 'downto', 0)))\n +    where LogicArray('00000000', Range(7, 'downto', 0)) = PackedObject(lfsr.q).value\n +      where PackedObject(lfsr.q) = HierarchyObject(lfsr with definition lfsr (at candidate.v)).q"
+      ],
+      "passes": [],
+      "vcd": "tasks\\t14_lfsr\\sim_build\\lfsr.fst",
+      "duration_s": 1.5883544000098482,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（11 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 3 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t14_lfsr",
+    "bug_id": "sync_reset_only",
+    "desc": "复位改成同步",
+    "gt_tags": [
+      "reset",
+      "async_reset_missing"
+    ],
+    "rtl": "reports\\mutants\\t14_lfsr__sync_reset_only.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 2,
+      "failures": [
+        "test_en_hold: 复位种子错：q 应为 0x01（种子装错）\nassert 75 == 1\n +  where 75 = int(LogicArray('01001011', Range(7, 'downto', 0)))\n +    where LogicArray('01001011', Range(7, 'downto', 0)) = PackedObject(lfsr.q).value\n +      where PackedObject(lfsr.q) = HierarchyObject(lfsr with definition lfsr (at candidate.v)).q",
+        "test_async_reset_immediate: 复位种子错：期望 0x01，实际 0x38（种子装错）\nassert 56 == 1"
+      ],
+      "passes": [
+        "test_sequence"
+      ],
+      "vcd": "tasks\\t14_lfsr\\sim_build\\lfsr.fst",
+      "duration_s": 1.554492999915965,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（11 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t14_lfsr",
+    "bug_id": "en_ignored",
+    "desc": "使能被忽略，恒移位",
+    "gt_tags": [
+      "enable",
+      "condition_missing"
+    ],
+    "rtl": "reports\\mutants\\t14_lfsr__en_ignored.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 2,
+      "failed": 1,
+      "failures": [
+        "test_en_hold: en=0 时 q 必须保持（使能未门控）\nassert 71 == 35\n +  where 71 = int(LogicArray('01000111', Range(7, 'downto', 0)))\n +    where LogicArray('01000111', Range(7, 'downto', 0)) = PackedObject(lfsr.q).value\n +      where PackedObject(lfsr.q) = HierarchyObject(lfsr with definition lfsr (at candidate.v)).q"
+      ],
+      "passes": [
+        "test_sequence",
+        "test_async_reset_immediate"
+      ],
+      "vcd": "tasks\\t14_lfsr\\sim_build\\lfsr.fst",
+      "duration_s": 1.58486579998862,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（11 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "2 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t15_seg7",
+    "bug_id": "seg_polarity",
+    "desc": "段码整体取反（极性反）",
+    "gt_tags": [
+      "polarity"
+    ],
+    "rtl": "reports\\mutants\\t15_seg7__seg_polarity.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 2,
+      "failures": [
+        "test_digits: 段码真值表错：hex=0 期望 0x40，实际 0x3f（译码真值表错）\nassert 63 == 64",
+        "test_polarity: hex=0 段码应 0x40（低有效），实际 0x3f（段码极性反）\nassert 63 == 64"
+      ],
+      "passes": [],
+      "vcd": "tasks\\t15_seg7\\sim_build\\seg7.fst",
+      "duration_s": 1.5485934000462294,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（58 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 2 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t15_seg7",
+    "bug_id": "digit_6_wrong",
+    "desc": "数字 6 段码错写成 5 的表项",
+    "gt_tags": [
+      "decode_table"
+    ],
+    "rtl": "reports\\mutants\\t15_seg7__digit_6_wrong.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 1,
+      "failures": [
+        "test_digits: 段码真值表错：hex=6 期望 0x02，实际 0x12（译码真值表错）\nassert 18 == 2"
+      ],
+      "passes": [
+        "test_polarity"
+      ],
+      "vcd": "tasks\\t15_seg7\\sim_build\\seg7.fst",
+      "duration_s": 1.8066513000521809,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（62 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t15_seg7",
+    "bug_id": "digit_b_wrong",
+    "desc": "数字 b 段码错写成 8 的表项",
+    "gt_tags": [
+      "decode_table"
+    ],
+    "rtl": "reports\\mutants\\t15_seg7__digit_b_wrong.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 1,
+      "failed": 1,
+      "failures": [
+        "test_digits: 段码真值表错：hex=b 期望 0x03，实际 0x00（译码真值表错）\nassert 0 == 3"
+      ],
+      "passes": [
+        "test_polarity"
+      ],
+      "vcd": "tasks\\t15_seg7\\sim_build\\seg7.fst",
+      "duration_s": 1.7534891999093816,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": true,
+          "skipped": false,
+          "detail": "无静态警告",
+          "issues": []
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（60 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "1 过 / 1 败"
+        }
+      }
+    }
+  },
+  {
+    "task": "t15_seg7",
+    "bug_id": "seg_width_trunc",
+    "desc": "0 的表项位宽写 6 位（lint 位宽警告）",
+    "gt_tags": [
+      "width_mismatch",
+      "lint"
+    ],
+    "rtl": "reports\\mutants\\t15_seg7__seg_width_trunc.v",
+    "result": {
+      "ok": false,
+      "compiled": true,
+      "passed": 0,
+      "failed": 2,
+      "failures": [
+        "test_digits: 段码真值表错：hex=0 期望 0x40，实际 0x00（译码真值表错）\nassert 0 == 64",
+        "test_polarity: hex=0 段码应 0x40（低有效），实际 0x00（段码极性反）\nassert 0 == 64",
+        "[lint] candidate.v:9: warning: Numeric constant truncated to 6 bits."
+      ],
+      "passes": [],
+      "vcd": "tasks\\t15_seg7\\sim_build\\seg7.fst",
+      "duration_s": 1.8593547000782564,
+      "log_tail": "",
+      "gates": {
+        "compile": {
+          "ok": true,
+          "skipped": false,
+          "detail": "iverilog 编译通过"
+        },
+        "lint": {
+          "ok": false,
+          "skipped": false,
+          "detail": "candidate.v:9: warning: Numeric constant truncated to 6 bits.",
+          "issues": [
+            "candidate.v:9: warning: Numeric constant truncated to 6 bits."
+          ]
+        },
+        "synth": {
+          "ok": true,
+          "skipped": false,
+          "detail": "综合通过（60 cells）",
+          "issues": []
+        },
+        "sim": {
+          "ok": false,
+          "skipped": false,
+          "detail": "0 过 / 2 败"
+        }
+      }
+    }
+  }
+]

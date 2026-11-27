@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "compiled": true,
+  "passed": 3,
+  "failed": 0,
+  "failures": [],
+  "passes": [
+    "test_mode0_msb_first",
+    "test_cs_frame_and_done_pulse",
+    "test_back_to_back"
+  ],
+  "vcd": "tasks\\t05_spi_master\\sim_build\\spi_master.fst",
+  "gates": {
+    "compile": {
+      "ok": true,
+      "skipped": false,
+      "detail": "iverilog 编译通过"
+    },
+    "lint": {
+      "ok": true,
+      "skipped": false,
+      "detail": "无静态警告",
+      "issues": []
+    },
+    "synth": {
+      "ok": true,
+      "skipped": false,
+      "detail": "综合通过（129 cells）",
+      "issues": []
+    },
+    "sim": {
+      "ok": true,
+      "skipped": false,
+      "detail": "3 过 / 0 败"
+    }
+  },
+  "log_tail": "",
+  "duration_s": 0.0
+}

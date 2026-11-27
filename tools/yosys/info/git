@@ -1,0 +1,29 @@
+==> git log -n1 <==
+commit 862e84eb3d85dfaacc7025b33c7dbe038bfff2d5
+Merge: 5a73f296 02b4e675
+Author: whitequark <whitequark@whitequark.org>
+Date:   Sat Jun 19 12:10:29 2021 +0000
+
+    Merge pull request #2842 from whitequark/fix-wasi-build
+    
+    Fix WASI build after commit 1d88bea1
+==> git describe --tags --dirty <==
+0.9-5464-g862e84eb-dirty
+==> git status <==
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   Makefile
+	modified:   techlibs/gowin/Makefile.inc
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	abc.history
+	build_env_setup.bat
+	conda_build.bat
+	metadata_conda_debug.yaml
+
+no changes added to commit (use "git add" and/or "git commit -a")

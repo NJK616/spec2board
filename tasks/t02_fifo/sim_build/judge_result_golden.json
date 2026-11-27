@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "compiled": true,
+  "passed": 3,
+  "failed": 0,
+  "failures": [],
+  "passes": [
+    "test_fill_drain_in_order",
+    "test_full_discards_write",
+    "test_concurrent_rw_no_loss"
+  ],
+  "vcd": "tasks\\t02_fifo\\sim_build\\fifo16x8.fst",
+  "gates": {
+    "compile": {
+      "ok": true,
+      "skipped": false,
+      "detail": "iverilog 编译通过"
+    },
+    "lint": {
+      "ok": true,
+      "skipped": false,
+      "detail": "无静态警告",
+      "issues": []
+    },
+    "synth": {
+      "ok": true,
+      "skipped": false,
+      "detail": "综合通过（493 cells）",
+      "issues": []
+    },
+    "sim": {
+      "ok": true,
+      "skipped": false,
+      "detail": "3 过 / 0 败"
+    }
+  },
+  "log_tail": "",
+  "duration_s": 0.0
+}

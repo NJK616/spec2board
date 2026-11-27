@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "compiled": true,
+  "passed": 3,
+  "failed": 0,
+  "failures": [],
+  "passes": [
+    "test_async_reset_goes_zero",
+    "test_count_and_wrap",
+    "test_hold_when_disabled"
+  ],
+  "vcd": "tasks\\t01_counter4\\sim_build\\counter4.fst",
+  "gates": {
+    "compile": {
+      "ok": true,
+      "skipped": false,
+      "detail": "iverilog 编译通过"
+    },
+    "lint": {
+      "ok": true,
+      "skipped": false,
+      "detail": "无静态警告",
+      "issues": []
+    },
+    "synth": {
+      "ok": true,
+      "skipped": false,
+      "detail": "综合通过（10 cells）",
+      "issues": []
+    },
+    "sim": {
+      "ok": true,
+      "skipped": false,
+      "detail": "3 过 / 0 败"
+    }
+  },
+  "log_tail": "",
+  "duration_s": 0.0
+}

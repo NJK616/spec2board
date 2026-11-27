@@ -1,0 +1,13 @@
+extra:
+  build_type: github_actions
+  recipe_source:
+    repo: https://github.com/hdl/conda-eda
+    branch: refs/heads/master
+    commit: abb63958051df0e9f2e32259145cdf6a88d74850
+    describe: GIT_ERROR
+    date: '20210622_232636'
+  github_actions:
+    action_id: hdlconda-ci
+    run_id: '962402629'
+    run_num: '374'
+    event: schedule

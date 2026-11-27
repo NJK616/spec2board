@@ -1,0 +1,122 @@
+{
+  "stamp": "20261121_170001",
+  "backend": "stub",
+  "candidates": 3,
+  "max_rounds": 5,
+  "temperature": 0.2,
+  "is_stub": true,
+  "note": "桩模型：只认反馈里显式给出的根因标签，用于验证闭环管线，非真实模型成绩",
+  "cells": [
+    {
+      "task": "t01_counter4",
+      "style": "root_cause",
+      "backend": "stub",
+      "model": "stub（桩模型）",
+      "candidates": 3,
+      "max_rounds": 5,
+      "pass_at_1": false,
+      "final_ok": true,
+      "rounds_used": 2,
+      "judge_s": 2.5,
+      "wall_s": 7.65,
+      "fb_chars": 669,
+      "fb_has_lines": true,
+      "fb_has_snippet": false,
+      "fb_tags": [
+        "async_reset_missing",
+        "reset"
+      ],
+      "early_stop": false,
+      "rounds": [
+        {
+          "index": 1,
+          "ok": false,
+          "passed": 2,
+          "failed": 1,
+          "compiled": true,
+          "duration_s": 1.257503099999667,
+          "best": 2,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.3028785999995307
+            },
+            {
+              "index": 1,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.2585421000003407
+            },
+            {
+              "index": 2,
+              "ok": false,
+              "passed": 2,
+              "failed": 1,
+              "compiled": true,
+              "duration_s": 1.257503099999667
+            }
+          ],
+          "feedback": "# 判卷未通过 —— 错题本\n\n**阶段：仿真失败**（2 过 / 1 败）\n\n## 1. 失败用例 `test_async_reset_goes_zero`  〔reset, async_reset_missing〕\n- 现象：test_async_reset_goes_zero: 异步复位必须立即清 0（与 clk 无关），实际 3\nassert 3 == 0\n- 推断根因：复位做成了同步复位，或敏感表漏了 `negedge rst_n`，导致复位不是“立刻”生效而与 clk 挂钩。\n- 修改方向：写成 `always @(posedge clk or negedge rst_n)`，并在 `if (!rst_n)` 分支里给所有输出寄存器赋初值。\n- 代码定位（test_async_reset_goes_zero）：tb 第 37 行断言失败\n  · count：RTL L14 `count <= count + 4'd1;`（时序，敏感表 L10，受 L13 门控）\n  · count：RTL L12 `count <= 4'd0;`（时序，敏感表 L10，受 L11 门控）\n\n## 已通过（改动时不得破坏）\n这些用例现在是绿的，修 bug 时别把它们带崩（回归）：\n- test_count_and_wrap\n- test_hold_when_disabled\n\n## 输出要求\n只输出修改后的**完整** Verilog 模块，不要解释、不要省略原有正确逻辑；模块名、端口名、端口方向与位宽必须与规格完全一致。",
+          "code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "passed": 3,
+          "failed": 0,
+          "compiled": true,
+          "duration_s": 1.243752599999425,
+          "best": 0,
+          "candidates": [
+            {
+              "index": 0,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 1.243752599999425
+            },
+            {
+              "index": 1,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 1.257106199998816
+            },
+            {
+              "index": 2,
+              "ok": true,
+              "passed": 3,
+              "failed": 0,
+              "compiled": true,
+              "duration_s": 1.264288000000306
+            }
+          ],
+          "feedback": "",
+          "code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+        }
+      ],
+      "final_code": "// t01_counter4 golden 参考实现（手写）\n// 规格见 tasks/t01_counter4/spec.md\nmodule counter4 (\n    input  wire       clk,\n    input  wire       rst_n,   // 异步低有效复位\n    input  wire       en,\n    output reg  [3:0] count\n);\n\n    always @(posedge clk or negedge rst_n) begin\n        if (!rst_n)\n            count <= 4'd0;\n        else if (en)\n            count <= count + 4'd1;  // 4 位自然溢出，15→0 回绕\n    end\n\nendmodule\n"
+    }
+  ],
+  "summary": [
+    {
+      "style": "root_cause",
+      "label": "根因错题本 + 代码定位",
+      "n": 1,
+      "final_pass": 1,
+      "pass_rate": 1.0,
+      "pass_at_1": 0,
+      "avg_rounds": 2.0,
+      "avg_fb_chars": 669,
+      "line_loc_rate": 1.0
+    }
+  ]
+}

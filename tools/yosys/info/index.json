@@ -1,0 +1,16 @@
+{
+  "arch": "x86_64",
+  "build": "20210622_220029_py37",
+  "build_number": 20210622220029,
+  "depends": [
+    "python >=3.7,<3.8.0a0",
+    "vc >=14.1,<15.0a0",
+    "vs2015_runtime >=14.16.27012,<15.0a0"
+  ],
+  "license": "ISC",
+  "name": "yosys",
+  "platform": "win",
+  "subdir": "win-64",
+  "timestamp": 1624406477227,
+  "version": "0.9_5464_g862e84eb"
+}

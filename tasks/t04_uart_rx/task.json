@@ -1,0 +1,4 @@
+{
+  "top": "uart_rx",
+  "name": "UART 接收器（8N1 · LSB first · 坏帧丢弃）"
+}

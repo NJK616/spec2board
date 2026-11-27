@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "compiled": true,
+  "passed": 3,
+  "failed": 0,
+  "failures": [],
+  "passes": [
+    "test_period_and_duty",
+    "test_en_freeze",
+    "test_async_reset_immediate"
+  ],
+  "vcd": "tasks\\t11_clk_div\\sim_build\\clk_div.fst",
+  "gates": {
+    "compile": {
+      "ok": true,
+      "skipped": false,
+      "detail": "iverilog 编译通过"
+    },
+    "lint": {
+      "ok": true,
+      "skipped": false,
+      "detail": "无静态警告",
+      "issues": []
+    },
+    "synth": {
+      "ok": true,
+      "skipped": false,
+      "detail": "综合通过（5 cells）",
+      "issues": []
+    },
+    "sim": {
+      "ok": true,
+      "skipped": false,
+      "detail": "3 过 / 0 败"
+    }
+  },
+  "log_tail": "",
+  "duration_s": 0.0
+}

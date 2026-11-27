@@ -1,0 +1,4 @@
+{
+  "top": "spi_master",
+  "name": "SPI 主控制器（Mode 0 · MSB first · 8 位）"
+}

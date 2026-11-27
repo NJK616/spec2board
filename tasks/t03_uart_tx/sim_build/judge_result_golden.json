@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "compiled": true,
+  "passed": 3,
+  "failed": 0,
+  "failures": [],
+  "passes": [
+    "test_frame_format_lsb_first",
+    "test_bit_width_accumulated",
+    "test_back_to_back_and_busy"
+  ],
+  "vcd": "tasks\\t03_uart_tx\\sim_build\\uart_tx.fst",
+  "gates": {
+    "compile": {
+      "ok": true,
+      "skipped": false,
+      "detail": "iverilog 编译通过"
+    },
+    "lint": {
+      "ok": true,
+      "skipped": false,
+      "detail": "无静态警告",
+      "issues": []
+    },
+    "synth": {
+      "ok": true,
+      "skipped": false,
+      "detail": "综合通过（102 cells）",
+      "issues": []
+    },
+    "sim": {
+      "ok": true,
+      "skipped": false,
+      "detail": "3 过 / 0 败"
+    }
+  },
+  "log_tail": "",
+  "duration_s": 0.0
+}

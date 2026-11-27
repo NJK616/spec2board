@@ -1,0 +1,1579 @@
+{
+  "paths": [
+    {
+      "_path": "Lib/__pycache__/_bootlocale.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "3216bb6dad2b53cddb29d658f2df1e9119dcede90e1da81eefbe5e35f1b57407",
+      "size_in_bytes": 1279
+    },
+    {
+      "_path": "Lib/__pycache__/_collections_abc.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "e7aaeed951da1a9aa2768f3c659ba627d95f4109a7aba338462910dfa9f74882",
+      "size_in_bytes": 28972
+    },
+    {
+      "_path": "Lib/__pycache__/_sitebuiltins.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "25458a1d9606c9b8a5c68c4d9fed80a3c83cb504fc9862f402a849bd9cb321d8",
+      "size_in_bytes": 3495
+    },
+    {
+      "_path": "Lib/__pycache__/_weakrefset.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "f39df9c153ed3b30a5b90541c5f07626d96b20865affefc4003ec7af05853400",
+      "size_in_bytes": 7492
+    },
+    {
+      "_path": "Lib/__pycache__/abc.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "6702279a822fbafab63991b23e44ef35ccc7f3d825dbfe699a6de3fe051c68f5",
+      "size_in_bytes": 6481
+    },
+    {
+      "_path": "Lib/__pycache__/codecs.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "d7de0096a44289121925d2b600c192a5e920a325c66fd78d67aa2668c06dfe0d",
+      "size_in_bytes": 34146
+    },
+    {
+      "_path": "Lib/__pycache__/contextlib.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "5c5be6d952b1a16148ba67020391d2e1d945b6198350d22b706769f2ef3cc4c7",
+      "size_in_bytes": 20489
+    },
+    {
+      "_path": "Lib/__pycache__/copyreg.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "403ad33108f4692ec20c6bd8a7c8f72e5a4294ef507583dec0346d3ae578d042",
+      "size_in_bytes": 4274
+    },
+    {
+      "_path": "Lib/__pycache__/enum.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "0cee82599d40061d20b8726c40a5354a41ee2b1802d199bef686581deff87c81",
+      "size_in_bytes": 24409
+    },
+    {
+      "_path": "Lib/__pycache__/functools.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "8f1585ab745a2b797efdc0573fd421b3e109221a13a4c65226a23cd765fc33d4",
+      "size_in_bytes": 24261
+    },
+    {
+      "_path": "Lib/__pycache__/genericpath.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "e8fafbcf60a4ee113aff0cfcd23e853650112642bdf84965aff3efd927cad38c",
+      "size_in_bytes": 3934
+    },
+    {
+      "_path": "Lib/__pycache__/heapq.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "0c7a5331818b81fef9862a7632bea015758c028103ac2697724faf8e587aafa1",
+      "size_in_bytes": 14392
+    },
+    {
+      "_path": "Lib/__pycache__/io.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "c34e76a47c4bb2cc9dac54d0bfb95486e77c87f7dc9104bc94b8a97182db609d",
+      "size_in_bytes": 3439
+    },
+    {
+      "_path": "Lib/__pycache__/keyword.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "c5256245afa5e5ec2c5d35836b5387bec2036067f3a7d8029de51612267f96bb",
+      "size_in_bytes": 1839
+    },
+    {
+      "_path": "Lib/__pycache__/linecache.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "f7e2571f30688f2db1c82869b1439da7c6fcb9a7c96d1c520c75de5039e2d5a5",
+      "size_in_bytes": 3847
+    },
+    {
+      "_path": "Lib/__pycache__/ntpath.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "0fa55808d5cf4589d3f6114de027c3c23a89191168d57916e3943f017a711ddb",
+      "size_in_bytes": 13034
+    },
+    {
+      "_path": "Lib/__pycache__/operator.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "297e3e4e6df1a8cdce38f8e616d2ce8db15bd43bf896611eeaac7c990165ce3c",
+      "size_in_bytes": 13930
+    },
+    {
+      "_path": "Lib/__pycache__/os.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "df21290f7eacbeba7dfce3905f7400e36fca474455751ae623ad177eaaf7f12d",
+      "size_in_bytes": 29828
+    },
+    {
+      "_path": "Lib/__pycache__/pkgutil.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "2c84fd0d7b209a0428d3a009440498752786df9460b488b6582448893cbb484a",
+      "size_in_bytes": 16390
+    },
+    {
+      "_path": "Lib/__pycache__/py_compile.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "56c0e25bfb8bd558b12457f0210ba605cf247504209dfe89d7e61d7ac24f0d45",
+      "size_in_bytes": 7221
+    },
+    {
+      "_path": "Lib/__pycache__/re.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "f8491562e004ba409d233707b71ee000d0f1f2f7903e953239381d4c1b6d9f48",
+      "size_in_bytes": 13948
+    },
+    {
+      "_path": "Lib/__pycache__/reprlib.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "152565b256cd257838ad1c135d6464deccd268a6df504e1ee4e3002f3b199b99",
+      "size_in_bytes": 5380
+    },
+    {
+      "_path": "Lib/__pycache__/runpy.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "399345ff7cc3a5fce974c37a54309e56874d23f821b1531ed46cee16546bf806",
+      "size_in_bytes": 7975
+    },
+    {
+      "_path": "Lib/__pycache__/site.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "6d8e8d02aae1d156b7d5890d8a84ce4585e6675ca5546e46c2acbfc82dac14de",
+      "size_in_bytes": 16580
+    },
+    {
+      "_path": "Lib/__pycache__/sre_compile.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "95e2993dc3d73462caba47c0f0e0790e8445b352e9299c3cd8c72337790db9ee",
+      "size_in_bytes": 15233
+    },
+    {
+      "_path": "Lib/__pycache__/sre_constants.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "efa59ee0501ecb98482452dbb83e9fa87cc6167c6b792d80a6277de2e4849ed4",
+      "size_in_bytes": 6321
+    },
+    {
+      "_path": "Lib/__pycache__/sre_parse.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "696ea5edf84c17bfa9755f1b9f70725eb30f1015e99a5bfc6456f34d97aa6102",
+      "size_in_bytes": 21316
+    },
+    {
+      "_path": "Lib/__pycache__/stat.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "50560c43b3f39b39e94d185300cb8a1db5087b774af197d6b9c86d60780ec4dc",
+      "size_in_bytes": 4374
+    },
+    {
+      "_path": "Lib/__pycache__/token.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "e2e0bc46bf9e08ff9a0aca2b80ee622d443f8789538c4a3afbba6b304b3a658c",
+      "size_in_bytes": 3629
+    },
+    {
+      "_path": "Lib/__pycache__/tokenize.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "9f99eb62dd8195dd6f7afdbe4a34704ea4ef25055c460e349866b5c887df3006",
+      "size_in_bytes": 17861
+    },
+    {
+      "_path": "Lib/__pycache__/traceback.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "09f7b08e9a1cf43861f23d318c24ffed86a87ec9dbbe4721a63933e032f82c45",
+      "size_in_bytes": 19652
+    },
+    {
+      "_path": "Lib/__pycache__/types.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "d83447a7cc61a4bc96a7a8a730c24389f4bd93f0fc53880f6ce02d2611bbf795",
+      "size_in_bytes": 9006
+    },
+    {
+      "_path": "Lib/__pycache__/warnings.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "469ca3374b22e2f890b91bffac22cc5526078cde6d6abefb676a0183179db0a4",
+      "size_in_bytes": 13866
+    },
+    {
+      "_path": "Lib/__pycache__/weakref.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "a69d350e4b3b170f0649d46e83d5d1480c1ecbe7de096a37fedf822043376bc6",
+      "size_in_bytes": 19599
+    },
+    {
+      "_path": "Lib/collections/__pycache__/__init__.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "3c0482eb6fa5a76d3da9b0455ea86ae8cf11100767fab2df45b1ed2b88705f86",
+      "size_in_bytes": 47122
+    },
+    {
+      "_path": "Lib/encodings/__pycache__/__init__.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "a575ae1f1c367f9d56c7b878394be37dbb616c7885a6352fc073ab36fced692f",
+      "size_in_bytes": 3977
+    },
+    {
+      "_path": "Lib/encodings/__pycache__/aliases.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "027394b4819592ce5267376cbf1e1880a744c4f6b6a8236006095df0fe45f336",
+      "size_in_bytes": 6326
+    },
+    {
+      "_path": "Lib/encodings/__pycache__/cp1252.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "ffa8662ae408d8fb195511ffee211568b0a2480c6228f0f1181ee4e424f431c8",
+      "size_in_bytes": 2486
+    },
+    {
+      "_path": "Lib/encodings/__pycache__/latin_1.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "102bb86484fe4da290a6ad235b821706b1aa39f0b846c72e1014da1c4408e464",
+      "size_in_bytes": 1926
+    },
+    {
+      "_path": "Lib/encodings/__pycache__/utf_8.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "cc95b1f8500129aa3025a366b0181a5b324f11aedd7cd4ab181387fab54267dc",
+      "size_in_bytes": 1644
+    },
+    {
+      "_path": "Lib/importlib/__pycache__/__init__.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "d0f6afceec088184d540a9244d8a1e9ef86dec4968dd927a87d35cd2204ab131",
+      "size_in_bytes": 3762
+    },
+    {
+      "_path": "Lib/importlib/__pycache__/abc.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "557ac97f3d1c6143223eae87aa69e690a6d0069605a92a6d6203a94577b6bece",
+      "size_in_bytes": 13517
+    },
+    {
+      "_path": "Lib/importlib/__pycache__/machinery.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "d57b3a0d6ef1e6d92187cc859ad2a5e3dc207d346047ad653e85569624c47c5b",
+      "size_in_bytes": 1002
+    },
+    {
+      "_path": "Lib/importlib/__pycache__/util.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "a2a6e039d78b0e1ceae17695b720d0fef13cab9a7ae78685819ca24288ee20c2",
+      "size_in_bytes": 9386
+    },
+    {
+      "_path": "bin/yosys-abc.exe",
+      "path_type": "hardlink",
+      "sha256": "7781738b2043301a6b19c44fee5f21cc51826d4d80a8c1cec88e71572823f9d5",
+      "size_in_bytes": 16605967
+    },
+    {
+      "_path": "bin/yosys-config",
+      "file_mode": "text",
+      "path_type": "hardlink",
+      "prefix_placeholder": "C:/Users/runner/conda-env/conda-bld/yosys_1624404579919/_h_env",
+      "sha256": "8fe8dca5a14cbc37e11036347d7b7fcbfdb1d9af8de1378b0573d1d64d9d3f34",
+      "size_in_bytes": 3554
+    },
+    {
+      "_path": "bin/yosys-filterlib.exe",
+      "path_type": "hardlink",
+      "sha256": "b11a94d239b3594c7018b909508ca6bbfca9686855528e2599bfd7f9fb0d05a0",
+      "size_in_bytes": 936960
+    },
+    {
+      "_path": "bin/yosys-smtbmc.exe",
+      "path_type": "hardlink",
+      "sha256": "a9caccc7c6204ec6dd932c879e61b8286ff15f41dbd1fc67daefecd9d9b6765b",
+      "size_in_bytes": 23040
+    },
+    {
+      "_path": "bin/yosys.exe",
+      "path_type": "hardlink",
+      "sha256": "7ee1c2fbf202db0227d826cda621d5ca0f8e34066d57188ffaf78e4ea3370a6b",
+      "size_in_bytes": 8866304
+    },
+    {
+      "_path": "share/yosys/abc9_map.v",
+      "path_type": "hardlink",
+      "sha256": "f611eeeaedaf4f80fa05c244906b56cfac4fcb6960aaefa9e5569850d5ab193a",
+      "size_in_bytes": 950
+    },
+    {
+      "_path": "share/yosys/abc9_model.v",
+      "path_type": "hardlink",
+      "sha256": "38fedb5415db4102058e11d029b93343393df8f64d86d1ed40fc4685ecc60d26",
+      "size_in_bytes": 682
+    },
+    {
+      "_path": "share/yosys/abc9_unmap.v",
+      "path_type": "hardlink",
+      "sha256": "346b6d45d416d1631bb44385930b5271b84cb9626d09d140dddf7472a68d99e3",
+      "size_in_bytes": 654
+    },
+    {
+      "_path": "share/yosys/achronix/speedster22i/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "78bceab2b67c5485896658bbdb720f2787714076f8232633380f475c17dcaa00",
+      "size_in_bytes": 2702
+    },
+    {
+      "_path": "share/yosys/achronix/speedster22i/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "260419791a2931aa3dca55f1b6c0aeb97dd739b91ff51f47ae111cf6786b15a1",
+      "size_in_bytes": 2441
+    },
+    {
+      "_path": "share/yosys/adff2dff.v",
+      "path_type": "hardlink",
+      "sha256": "b71f5443956a75ce32bdb0abddb025073978d08b40569f4ae8e63a177466659b",
+      "size_in_bytes": 605
+    },
+    {
+      "_path": "share/yosys/anlogic/arith_map.v",
+      "path_type": "hardlink",
+      "sha256": "8d4e74ba4cc8f02621dcd4fd7564c152f80a8ae85df376df355dca615e080d03",
+      "size_in_bytes": 2566
+    },
+    {
+      "_path": "share/yosys/anlogic/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "129abab8f94398657c33436e38a991292e68f46187158868fcd3ae049ad1bbb9",
+      "size_in_bytes": 3976
+    },
+    {
+      "_path": "share/yosys/anlogic/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "09b75e8c9b24f43f391fec96b6238131c4b19db20236b296b3479cf7337543c9",
+      "size_in_bytes": 3400
+    },
+    {
+      "_path": "share/yosys/anlogic/eagle_bb.v",
+      "path_type": "hardlink",
+      "sha256": "3994adc4e5035c0e0150deef701204e9461eb5f13b8c1fd16dd5d14bee475d3b",
+      "size_in_bytes": 34614
+    },
+    {
+      "_path": "share/yosys/anlogic/lutram_init_16x4.vh",
+      "path_type": "hardlink",
+      "sha256": "f2908aef81c46026813b5c74bb0c2489cfbe53d89a7ff24e9603186dad34b758",
+      "size_in_bytes": 955
+    },
+    {
+      "_path": "share/yosys/anlogic/lutrams.txt",
+      "path_type": "hardlink",
+      "sha256": "c3aadffc71872866a8b228b58b38deaeff02af6d1a1e20a29f6bb248e0806d6c",
+      "size_in_bytes": 217
+    },
+    {
+      "_path": "share/yosys/anlogic/lutrams_map.v",
+      "path_type": "hardlink",
+      "sha256": "6ce0832ff05b65646281c2c5021a64c931af5ed26e8a477dd309a8d9cae19c06",
+      "size_in_bytes": 426
+    },
+    {
+      "_path": "share/yosys/cells.lib",
+      "path_type": "hardlink",
+      "sha256": "f47449ed0d7c9d765fad6ceebfe788456815a9a2fa9c09fcac05ef92783db765",
+      "size_in_bytes": 2540
+    },
+    {
+      "_path": "share/yosys/cmp2lcu.v",
+      "path_type": "hardlink",
+      "sha256": "a573c2ea4536815454b1d84397b030230ffba80087bac65f1f50e2f0a473bab9",
+      "size_in_bytes": 5389
+    },
+    {
+      "_path": "share/yosys/cmp2lut.v",
+      "path_type": "hardlink",
+      "sha256": "c121fb051f187e19421204c6d05e8df70ea1bf7a7edab326a33ce9e0bdabde4c",
+      "size_in_bytes": 2638
+    },
+    {
+      "_path": "share/yosys/coolrunner2/cells_counter_map.v",
+      "path_type": "hardlink",
+      "sha256": "78811a3861c10a25dcccc10588f7d173463b177b7ddfab89be0c4c99cf814550",
+      "size_in_bytes": 5046
+    },
+    {
+      "_path": "share/yosys/coolrunner2/cells_latch.v",
+      "path_type": "hardlink",
+      "sha256": "028e5587850bd0e636d997f838d6e5d9ee3dad467d2b14bcedd65e31b460a64e",
+      "size_in_bytes": 386
+    },
+    {
+      "_path": "share/yosys/coolrunner2/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "81f9a938a56456e08e4f295bc006dc12ade86da6481ac51b4f8bcc0fc523d6a4",
+      "size_in_bytes": 5745
+    },
+    {
+      "_path": "share/yosys/coolrunner2/tff_extract.v",
+      "path_type": "hardlink",
+      "sha256": "1e32c6d2cbc6c45eb584a32cec1836d83d013bf11b9a170de94e2c209a35e588",
+      "size_in_bytes": 506
+    },
+    {
+      "_path": "share/yosys/coolrunner2/xc2_dff.lib",
+      "path_type": "hardlink",
+      "sha256": "496746171b5fc6c978ec702eba54dc9cdd73abe9fa021838fa2fb242a0248362",
+      "size_in_bytes": 870
+    },
+    {
+      "_path": "share/yosys/dff2ff.v",
+      "path_type": "hardlink",
+      "sha256": "fe6b781b109ebf56d89b02f315dca5226cb04706f811a9112618cd9d6d68d767",
+      "size_in_bytes": 315
+    },
+    {
+      "_path": "share/yosys/ecp5/arith_map.v",
+      "path_type": "hardlink",
+      "sha256": "2f83729eefbab1974fd8a9a8733e93841b271f2c6ac28087c15a3c96e997bc79",
+      "size_in_bytes": 2681
+    },
+    {
+      "_path": "share/yosys/ecp5/bram_conn_1.vh",
+      "path_type": "hardlink",
+      "sha256": "1b9acc42e526776372e89688310bd0b43a7ff46606fdb7acafe8e9599b724048",
+      "size_in_bytes": 805
+    },
+    {
+      "_path": "share/yosys/ecp5/bram_conn_18.vh",
+      "path_type": "hardlink",
+      "sha256": "061fa18adcf67390f8815de91b73e0bed8c9b3c5775b621690d229047c886f6d",
+      "size_in_bytes": 1178
+    },
+    {
+      "_path": "share/yosys/ecp5/bram_conn_2.vh",
+      "path_type": "hardlink",
+      "sha256": "2087720508d6e578b65b7a75035300465af5b6cfbf9e226b1f0b53703a794397",
+      "size_in_bytes": 816
+    },
+    {
+      "_path": "share/yosys/ecp5/bram_conn_36.vh",
+      "path_type": "hardlink",
+      "sha256": "7972fcb12e3be086ba5e24885c1212cfa2bb74605bd97ea0c3a27aa19275f1d8",
+      "size_in_bytes": 1806
+    },
+    {
+      "_path": "share/yosys/ecp5/bram_conn_4.vh",
+      "path_type": "hardlink",
+      "sha256": "2dbb0347e50d3ae8ae866109c3302304b8f43d2f96e1eabc39ae847292765a7a",
+      "size_in_bytes": 850
+    },
+    {
+      "_path": "share/yosys/ecp5/bram_conn_9.vh",
+      "path_type": "hardlink",
+      "sha256": "25b2aa906a8e42806fdabb1244eead21c273f23cd6d72804a7451b5c465cee68",
+      "size_in_bytes": 953
+    },
+    {
+      "_path": "share/yosys/ecp5/bram_init_1_2_4.vh",
+      "path_type": "hardlink",
+      "sha256": "b0e6514b8f5a385eabf8f286738b14d79a0ff5dade2d9eb6752c261c8e6fade8",
+      "size_in_bytes": 59648
+    },
+    {
+      "_path": "share/yosys/ecp5/bram_init_9_18_36.vh",
+      "path_type": "hardlink",
+      "sha256": "d36b724a9e4b383e6a2a79aaa60c19e470a4fc028e5ea96670c1bb3164367768",
+      "size_in_bytes": 31000
+    },
+    {
+      "_path": "share/yosys/ecp5/brams.txt",
+      "path_type": "hardlink",
+      "sha256": "ffd5d728f99190f1c813326f3498f0cf675d9a2bd3a0be05024bb0f1ca44ebd9",
+      "size_in_bytes": 2330
+    },
+    {
+      "_path": "share/yosys/ecp5/brams_map.v",
+      "path_type": "hardlink",
+      "sha256": "3c469bb97c79bec85ad3ea31ca3c826dbd5d0452161f099cc0f3d1b4987b0107",
+      "size_in_bytes": 3949
+    },
+    {
+      "_path": "share/yosys/ecp5/cells_bb.v",
+      "path_type": "hardlink",
+      "sha256": "f40fac01ab3eece2f808bdb7094517c8e295e763fbb9ac404d1e24652d2fcf99",
+      "size_in_bytes": 36750
+    },
+    {
+      "_path": "share/yosys/ecp5/cells_ff.vh",
+      "path_type": "hardlink",
+      "sha256": "4e70a64b7204fc778858270654672ee63592144f48dd60e0de8a3f85bc6c9ae3",
+      "size_in_bytes": 6169
+    },
+    {
+      "_path": "share/yosys/ecp5/cells_io.vh",
+      "path_type": "hardlink",
+      "sha256": "4580df400350a7967efe9fc13f9228b3444ad424d73bc241abd24c8dc34f934a",
+      "size_in_bytes": 1762
+    },
+    {
+      "_path": "share/yosys/ecp5/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "6f3708bf1db9c9ab28345c22c9607305437b4d73244476240d6e8ecddc313f1a",
+      "size_in_bytes": 14629
+    },
+    {
+      "_path": "share/yosys/ecp5/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "dfffe8be9d09c6c7d51b0ef4af2695e530781937352791657ad0e31bf5323b3d",
+      "size_in_bytes": 26636
+    },
+    {
+      "_path": "share/yosys/ecp5/dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "d9250c0cd0772246c16f37d273536d597a0cf8ee718d9a9fe9a055b7d49f0129",
+      "size_in_bytes": 1453
+    },
+    {
+      "_path": "share/yosys/ecp5/latches_map.v",
+      "path_type": "hardlink",
+      "sha256": "10900547548ef48157ece04a888335da18644d943972df297ec8af5fc0b3633b",
+      "size_in_bytes": 269
+    },
+    {
+      "_path": "share/yosys/ecp5/lutrams.txt",
+      "path_type": "hardlink",
+      "sha256": "0bab38ffc6ceb9c78854652a47e8287e825637f7a81006e3c107efae7d910b65",
+      "size_in_bytes": 578
+    },
+    {
+      "_path": "share/yosys/ecp5/lutrams_map.v",
+      "path_type": "hardlink",
+      "sha256": "e8b1114154fd2e10b8c60653d20058b8fa2f365ce0dae6e1970e4f52346ad157",
+      "size_in_bytes": 519
+    },
+    {
+      "_path": "share/yosys/efinix/arith_map.v",
+      "path_type": "hardlink",
+      "sha256": "f4199b073c5c1fd82f6e72a724c597ec452ebb02536560a4ba3b86da5c37fd5d",
+      "size_in_bytes": 2525
+    },
+    {
+      "_path": "share/yosys/efinix/brams.txt",
+      "path_type": "hardlink",
+      "sha256": "6ca43e59cc0bbb1a3740de4425de004c354e2ed59a01f2cb6fa8cc0c400c3c07",
+      "size_in_bytes": 489
+    },
+    {
+      "_path": "share/yosys/efinix/brams_map.v",
+      "path_type": "hardlink",
+      "sha256": "7499fd75d2a5a85ebea93d18a8582c75a15e7324e7ba8f7797da5ae07d2df806",
+      "size_in_bytes": 1713
+    },
+    {
+      "_path": "share/yosys/efinix/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "e9605a3cff270ddf4e82c20ef65977f4897ba2e5c270c186ea063beef4ec533f",
+      "size_in_bytes": 2789
+    },
+    {
+      "_path": "share/yosys/efinix/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "ef922eed83f58b8940e84bfb7f31fd46d05d0af7656ef27e61eee267c9eb5f9c",
+      "size_in_bytes": 5570
+    },
+    {
+      "_path": "share/yosys/efinix/gbuf_map.v",
+      "path_type": "hardlink",
+      "sha256": "54d1895ec6d03df13827a845255f219920fde461d70eb465ce57a91ecb5ec565",
+      "size_in_bytes": 134
+    },
+    {
+      "_path": "share/yosys/gate2lut.v",
+      "path_type": "hardlink",
+      "sha256": "35089c62c6734851473c1c0055d260719330aaec02a1b7deb712c0616c172ad2",
+      "size_in_bytes": 1534
+    },
+    {
+      "_path": "share/yosys/gowin/arith_map.v",
+      "path_type": "hardlink",
+      "sha256": "740615401ce265b687eb8a9a4a1a9023223af0145d31810df980bc04bc1031ab",
+      "size_in_bytes": 2155
+    },
+    {
+      "_path": "share/yosys/gowin/bram_init_16.vh",
+      "path_type": "hardlink",
+      "sha256": "d7944e9f883181023f317f1b79204cd8be01caf3afbce637200d6367b8364f6b",
+      "size_in_bytes": 2216
+    },
+    {
+      "_path": "share/yosys/gowin/brams.txt",
+      "path_type": "hardlink",
+      "sha256": "7f689cc778ed39e5fbbc5e54e1300b19612cb7c012e1dddc058aed8a3d538677",
+      "size_in_bytes": 538
+    },
+    {
+      "_path": "share/yosys/gowin/brams_init3.vh",
+      "path_type": "hardlink",
+      "sha256": "5f9961ab263173a62a4a679d437115f7e0e96c35de8eb46de2eb88de99a4db32",
+      "size_in_bytes": 912
+    },
+    {
+      "_path": "share/yosys/gowin/brams_map.v",
+      "path_type": "hardlink",
+      "sha256": "45a13ad1320c0d08baf13f8dfc2fcb07d1033b3aff32b02e5127adb76fa0dddf",
+      "size_in_bytes": 4178
+    },
+    {
+      "_path": "share/yosys/gowin/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "09817d88e92e1641a2628777cbe72a999bfaec71adf8ada1558580f77ff61e88",
+      "size_in_bytes": 6279
+    },
+    {
+      "_path": "share/yosys/gowin/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "cb936ab9b6a053c36646cfa6019c601a54d550d91a8aad86aad7cf58626127a1",
+      "size_in_bytes": 25358
+    },
+    {
+      "_path": "share/yosys/gowin/lutrams.txt",
+      "path_type": "hardlink",
+      "sha256": "abfb85779fac3b2f907fc7a8b636422e714e06a29aa8873c321e28723f6164a7",
+      "size_in_bytes": 227
+    },
+    {
+      "_path": "share/yosys/gowin/lutrams_map.v",
+      "path_type": "hardlink",
+      "sha256": "c7d2183f6b4a1c13b82669f33220e57795672f25fda006f4f80421b2ce6c7fc1",
+      "size_in_bytes": 659
+    },
+    {
+      "_path": "share/yosys/greenpak4/cells_blackbox.v",
+      "path_type": "hardlink",
+      "sha256": "7eb1502897d15b3a6e753937e3ab293d4a4066fd6cde225c983b145518f93b0e",
+      "size_in_bytes": 383
+    },
+    {
+      "_path": "share/yosys/greenpak4/cells_latch.v",
+      "path_type": "hardlink",
+      "sha256": "ffa975558e7bf7ed1897ef102b61b36835696c93132794d97edfb9d9eaf122d0",
+      "size_in_bytes": 263
+    },
+    {
+      "_path": "share/yosys/greenpak4/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "926d1589fca2e641ae3f7cfef87520c882a00b00294fa5aeb580149b7a3da3ad",
+      "size_in_bytes": 5559
+    },
+    {
+      "_path": "share/yosys/greenpak4/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "696966ed213a2c359f9fd08b7e2cb626039713f66c144d8916b6f645f65b9dfa",
+      "size_in_bytes": 110
+    },
+    {
+      "_path": "share/yosys/greenpak4/cells_sim_ams.v",
+      "path_type": "hardlink",
+      "sha256": "7eeb70ced897c95ce050da8a35cf1db2ab85f2a3344e02675fa6ff7e343bc6c1",
+      "size_in_bytes": 2182
+    },
+    {
+      "_path": "share/yosys/greenpak4/cells_sim_digital.v",
+      "path_type": "hardlink",
+      "sha256": "91ddda0ce7963417b437f60746c5b63341dd92903e1b532bcc3c5c2ab59099eb",
+      "size_in_bytes": 15800
+    },
+    {
+      "_path": "share/yosys/greenpak4/cells_sim_wip.v",
+      "path_type": "hardlink",
+      "sha256": "1e24f6002872838a686739e684bc0850c7527a4d6d23ffba12643e1d1aa90d3f",
+      "size_in_bytes": 3062
+    },
+    {
+      "_path": "share/yosys/greenpak4/gp_dff.lib",
+      "path_type": "hardlink",
+      "sha256": "04282758f93d045ff920920f28a56d04a50191e9be7a998bfd0907248fef2a36",
+      "size_in_bytes": 1034
+    },
+    {
+      "_path": "share/yosys/ice40/abc9_model.v",
+      "path_type": "hardlink",
+      "sha256": "81caa7e17fc9a5c4665fe4d415a552826ef5847b98b97aebdc7fd9e4ed0c3e3a",
+      "size_in_bytes": 3698
+    },
+    {
+      "_path": "share/yosys/ice40/arith_map.v",
+      "path_type": "hardlink",
+      "sha256": "1d3a68bb2da7f40a79329f70dd2bc1dd915c01a5c91abba80a709a848dc86de7",
+      "size_in_bytes": 2247
+    },
+    {
+      "_path": "share/yosys/ice40/brams.txt",
+      "path_type": "hardlink",
+      "sha256": "baa634014dc4d4dc3744e39c751cbc2b1a6efb635de023e356a5b0d89403daea",
+      "size_in_bytes": 2099
+    },
+    {
+      "_path": "share/yosys/ice40/brams_init1.vh",
+      "path_type": "hardlink",
+      "sha256": "b229212b4141850b5e94775778da72f8b1b6bb99b477cee96714557182862c8d",
+      "size_in_bytes": 51232
+    },
+    {
+      "_path": "share/yosys/ice40/brams_init2.vh",
+      "path_type": "hardlink",
+      "sha256": "f33ba6319ff6ec3b350741f501b3011d943d4fd2d490d1b5e0edc3f048922470",
+      "size_in_bytes": 51232
+    },
+    {
+      "_path": "share/yosys/ice40/brams_init3.vh",
+      "path_type": "hardlink",
+      "sha256": "7b643c57b1a3e090d0d7bb7de6e1910e9adc369318b58c2425e9a51fa6b85595",
+      "size_in_bytes": 51232
+    },
+    {
+      "_path": "share/yosys/ice40/brams_map.v",
+      "path_type": "hardlink",
+      "sha256": "327d98d6c686e75becaa309fb6a67518b5c9ab3ad5ec08a8cf7deefad78e6edc",
+      "size_in_bytes": 8434
+    },
+    {
+      "_path": "share/yosys/ice40/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "18efc6be9498a385031417e795068cf0db3cb0d51cd36c34f73ad178027158a2",
+      "size_in_bytes": 1119
+    },
+    {
+      "_path": "share/yosys/ice40/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "32253037ef32905ea62d5a4e88492a10d01436321bcb0b1f0766afea8d28c188",
+      "size_in_bytes": 157000
+    },
+    {
+      "_path": "share/yosys/ice40/dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "a347e13cc34f7c0d31e53690b1b4d22d482dea4ac20353ba5f355e13e26b0906",
+      "size_in_bytes": 823
+    },
+    {
+      "_path": "share/yosys/ice40/ff_map.v",
+      "path_type": "hardlink",
+      "sha256": "1e10762cfaa6ca988348b374e1f7722629e15afaecae7f5a3287e0a7c1a4a957",
+      "size_in_bytes": 3068
+    },
+    {
+      "_path": "share/yosys/ice40/latches_map.v",
+      "path_type": "hardlink",
+      "sha256": "10900547548ef48157ece04a888335da18644d943972df297ec8af5fc0b3633b",
+      "size_in_bytes": 269
+    },
+    {
+      "_path": "share/yosys/include/backends/cxxrtl/cxxrtl.h",
+      "path_type": "hardlink",
+      "sha256": "90fb50a0198f16bbd82fa55d6e048fcf5295abbe9bb2a903785060c7adf9c837",
+      "size_in_bytes": 53782
+    },
+    {
+      "_path": "share/yosys/include/backends/cxxrtl/cxxrtl_capi.cc",
+      "path_type": "hardlink",
+      "sha256": "9374fb7bb81c0256eb6019772fc10bc6d5c12b312bedfeb4891295b0035fbbbe",
+      "size_in_bytes": 3043
+    },
+    {
+      "_path": "share/yosys/include/backends/cxxrtl/cxxrtl_capi.h",
+      "path_type": "hardlink",
+      "sha256": "426c7d282ba9edf9c5f1a6b636062638a3365af9cb3b60a1fe3dc6a616d7f013",
+      "size_in_bytes": 13724
+    },
+    {
+      "_path": "share/yosys/include/backends/cxxrtl/cxxrtl_vcd.h",
+      "path_type": "hardlink",
+      "sha256": "40ef19d6249d84b0ee27f8e34ce83e9e2e67fd605994ba26949080b7b16d9ca9",
+      "size_in_bytes": 8413
+    },
+    {
+      "_path": "share/yosys/include/backends/cxxrtl/cxxrtl_vcd_capi.cc",
+      "path_type": "hardlink",
+      "sha256": "5c924bffe32c7865f4bd3bbd4f61b1443a6f9ff459da4969cb0b7f64adcf1bb8",
+      "size_in_bytes": 2899
+    },
+    {
+      "_path": "share/yosys/include/backends/cxxrtl/cxxrtl_vcd_capi.h",
+      "path_type": "hardlink",
+      "sha256": "65f1ab022ad1e7cdc979449dcbf734d2be379604e5739ef6c7035f51c2f62e75",
+      "size_in_bytes": 4397
+    },
+    {
+      "_path": "share/yosys/include/backends/rtlil/rtlil_backend.h",
+      "path_type": "hardlink",
+      "sha256": "be4ac682d694cb26b91dabb7db89cf3fd93fefdce707599ca6a0260417b69b42",
+      "size_in_bytes": 2458
+    },
+    {
+      "_path": "share/yosys/include/frontends/ast/ast.h",
+      "path_type": "hardlink",
+      "sha256": "8312e455f81fb0cb956b95c077f88a0878c2dd3b3b34fe9fb754e9448ca40b42",
+      "size_in_bytes": 14153
+    },
+    {
+      "_path": "share/yosys/include/frontends/blif/blifparse.h",
+      "path_type": "hardlink",
+      "sha256": "9a219ca1f3744aecd72b1fe50ca0a17b97fced13790ac5ae315387bbcd3c0f0c",
+      "size_in_bytes": 1171
+    },
+    {
+      "_path": "share/yosys/include/kernel/celledges.h",
+      "path_type": "hardlink",
+      "sha256": "e1200303445310e5e1d2c4f6fe1414112c72e87feae50276ea579f2555a37df4",
+      "size_in_bytes": 2279
+    },
+    {
+      "_path": "share/yosys/include/kernel/celltypes.h",
+      "path_type": "hardlink",
+      "sha256": "193749e578699599a2faeea074a8afe687f59c03b4b00d37684a5b0425fcbd0c",
+      "size_in_bytes": 17553
+    },
+    {
+      "_path": "share/yosys/include/kernel/consteval.h",
+      "path_type": "hardlink",
+      "sha256": "14dff304db2c6dd397ce2426f24a0687ecc6e607ec226bbeb48eb1a016a7ae8f",
+      "size_in_bytes": 10672
+    },
+    {
+      "_path": "share/yosys/include/kernel/constids.inc",
+      "path_type": "hardlink",
+      "sha256": "92cb8d7b75572bfb6d4c7e62ac71540c5eb087550e6884f4e7b11113cd6d2c6c",
+      "size_in_bytes": 3026
+    },
+    {
+      "_path": "share/yosys/include/kernel/ff.h",
+      "path_type": "hardlink",
+      "sha256": "e684cffaa7a0cfd810ebdf0e827a437910005fe51ce3df1ebf856036a1d00858",
+      "size_in_bytes": 15845
+    },
+    {
+      "_path": "share/yosys/include/kernel/ffinit.h",
+      "path_type": "hardlink",
+      "sha256": "dca5a5acf36b878feea88b81d36ea52bc5b3803341bf3b91ecf1395d2f3d3a5f",
+      "size_in_bytes": 3613
+    },
+    {
+      "_path": "share/yosys/include/kernel/hashlib.h",
+      "path_type": "hardlink",
+      "sha256": "776be2af78f92f137a387e93b66d4dc220928a605b8cfec107353de0ead147f8",
+      "size_in_bytes": 30354
+    },
+    {
+      "_path": "share/yosys/include/kernel/log.h",
+      "path_type": "hardlink",
+      "sha256": "5f0ae37147b9e80e61dce51bf00a0e2f9f09de09e10af60d424f9668f8f14349",
+      "size_in_bytes": 16495
+    },
+    {
+      "_path": "share/yosys/include/kernel/macc.h",
+      "path_type": "hardlink",
+      "sha256": "67e4ed28c4a90bac8fae4d39070d886e8044c980dfdb75048e2b3fe1e3197723",
+      "size_in_bytes": 7231
+    },
+    {
+      "_path": "share/yosys/include/kernel/mem.h",
+      "path_type": "hardlink",
+      "sha256": "d405a02f6df9aaeefe452c4adc3652028ad7676b934fe970a1370787f2e4d9ce",
+      "size_in_bytes": 4027
+    },
+    {
+      "_path": "share/yosys/include/kernel/modtools.h",
+      "path_type": "hardlink",
+      "sha256": "0b3f09df271b18addbee14aac547a5a25cdb903821ca6e522e70995b52523b58",
+      "size_in_bytes": 14891
+    },
+    {
+      "_path": "share/yosys/include/kernel/register.h",
+      "path_type": "hardlink",
+      "sha256": "a563cead64ba21bbacf26beba9e2c3e04b70bc141c33b8f51ca3fd5c1bcd64f7",
+      "size_in_bytes": 5525
+    },
+    {
+      "_path": "share/yosys/include/kernel/rtlil.h",
+      "path_type": "hardlink",
+      "sha256": "36b9fef18d553a60eb497adf4f4b9af524b00edb223cd95868cc84000e7a4bc2",
+      "size_in_bytes": 79932
+    },
+    {
+      "_path": "share/yosys/include/kernel/satgen.h",
+      "path_type": "hardlink",
+      "sha256": "13eb3bc7c39713e577d945085a67f68251fcb337f064cf74322c786a1c42091f",
+      "size_in_bytes": 10751
+    },
+    {
+      "_path": "share/yosys/include/kernel/sigtools.h",
+      "path_type": "hardlink",
+      "sha256": "451223c8bfb268b265c1d62d3b41f5d5a711a0735949587679b2e7593641cc56",
+      "size_in_bytes": 7851
+    },
+    {
+      "_path": "share/yosys/include/kernel/utils.h",
+      "path_type": "hardlink",
+      "sha256": "3d72882ac3806154cc82dc2c9f5ddb110d33858b1ba140feb2ffa7b019a5c9f2",
+      "size_in_bytes": 5246
+    },
+    {
+      "_path": "share/yosys/include/kernel/yosys.h",
+      "path_type": "hardlink",
+      "sha256": "656f64b4f742ae78141e1ebe14afecb94d536bb2906d4bfe1b0afa8f81f31c8d",
+      "size_in_bytes": 12411
+    },
+    {
+      "_path": "share/yosys/include/libs/ezsat/ezminisat.h",
+      "path_type": "hardlink",
+      "sha256": "1a75ab25e4c0e255d9119467b5cb313bce8c871d893191c3362c63548149cd1e",
+      "size_in_bytes": 2169
+    },
+    {
+      "_path": "share/yosys/include/libs/ezsat/ezsat.h",
+      "path_type": "hardlink",
+      "sha256": "6539b5d6b9e4232e5a7251a24d6b662dd01ec0eb54132d68b6d98b416c536e0b",
+      "size_in_bytes": 14882
+    },
+    {
+      "_path": "share/yosys/include/libs/json11/json11.hpp",
+      "path_type": "hardlink",
+      "sha256": "d653ab8c6e132d97d41fe95a75f9a6f089af456631e8ad541d3adfc00238b8d2",
+      "size_in_bytes": 9500
+    },
+    {
+      "_path": "share/yosys/include/libs/sha1/sha1.h",
+      "path_type": "hardlink",
+      "sha256": "159f84f592625d9c1b43a0ea056a69d191a61f26e5365a3b5fb5112f0bf5eaa0",
+      "size_in_bytes": 1439
+    },
+    {
+      "_path": "share/yosys/include/passes/fsm/fsmdata.h",
+      "path_type": "hardlink",
+      "sha256": "7f4d4b93dc8592a179228d440794e83a6babf38d547b71d92b83dbe0e39db233",
+      "size_in_bytes": 6917
+    },
+    {
+      "_path": "share/yosys/intel/common/altpll_bb.v",
+      "path_type": "hardlink",
+      "sha256": "2a2aebbc0467d2f7b06fc868b48c865b375e91f9e6221e69d28c4a875624e577",
+      "size_in_bytes": 14668
+    },
+    {
+      "_path": "share/yosys/intel/common/brams_m9k.txt",
+      "path_type": "hardlink",
+      "sha256": "24e509e1307973d28cb94db289afa5e60eea6d9ac02c186464006e81d8328d94",
+      "size_in_bytes": 551
+    },
+    {
+      "_path": "share/yosys/intel/common/brams_map_m9k.v",
+      "path_type": "hardlink",
+      "sha256": "7f11f6414026c748917f3b0faf5976fb49282bf157b8608ac4de036dbb4221f5",
+      "size_in_bytes": 4412
+    },
+    {
+      "_path": "share/yosys/intel/common/ff_map.v",
+      "path_type": "hardlink",
+      "sha256": "b1d533e121c100cf833b24fcb9550b4b6309c0805f48e6985db44d49b6ce22ec",
+      "size_in_bytes": 641
+    },
+    {
+      "_path": "share/yosys/intel/common/m9k_bb.v",
+      "path_type": "hardlink",
+      "sha256": "a3eb44b87064de45d64b44bc99582e39b8b4a6cc574a93b058bacd9bacef5f5d",
+      "size_in_bytes": 3146
+    },
+    {
+      "_path": "share/yosys/intel/cyclone10lp/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "fa10b7f2a663155d9357954398f7ba400b693362f9ba400d8c9f7573a4f17f52",
+      "size_in_bytes": 3517
+    },
+    {
+      "_path": "share/yosys/intel/cyclone10lp/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "b24b2e88b9a6ad0afcc49639cf950ab5a5ce78ce7b17ae3fe6ed7259a3ab3ed0",
+      "size_in_bytes": 4510
+    },
+    {
+      "_path": "share/yosys/intel/cycloneiv/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "2b98d0adc3f3f25c2860bc3b305b128f2fec7eb46f64e1796e4d62026183fdd6",
+      "size_in_bytes": 2361
+    },
+    {
+      "_path": "share/yosys/intel/cycloneiv/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "ff14ea20469136310778f3b6078b6bb6ed413d4fe51573b5c98e1a522fe2de22",
+      "size_in_bytes": 9989
+    },
+    {
+      "_path": "share/yosys/intel/cycloneive/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "e69f49c8df99c5ebc9e11aa4d5f648543542e3f3ae7147aa6847091d3d491c9b",
+      "size_in_bytes": 3512
+    },
+    {
+      "_path": "share/yosys/intel/cycloneive/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "cf07682b8ad9503517628dd6c2b7c602d14c86d06d24f001088904f25d3fdc5b",
+      "size_in_bytes": 10131
+    },
+    {
+      "_path": "share/yosys/intel/max10/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "ea2e8430886d5e3e215d640b34d2210e281deb1cb805a503637649738d00b4a4",
+      "size_in_bytes": 2377
+    },
+    {
+      "_path": "share/yosys/intel/max10/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "c3542b9d16768896cc4891bbf0c0676f4a30fbd71984d029e1225ecd30eb29f0",
+      "size_in_bytes": 9830
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/abc9_map.v",
+      "path_type": "hardlink",
+      "sha256": "6f346cbf78920e63d67d6097f870677ea219db356d8e271eeab453fe95e78729",
+      "size_in_bytes": 650
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/abc9_model.v",
+      "path_type": "hardlink",
+      "sha256": "105c6db856300d7b536c8ec84dad61a1d149c2af9999897901180cf3537a6d16",
+      "size_in_bytes": 352
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/abc9_unmap.v",
+      "path_type": "hardlink",
+      "sha256": "32bd37531acbf141841c1b8ec9bedf90228b118afc0a76ca0728f59a9cf9c6da",
+      "size_in_bytes": 363
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/alm_map.v",
+      "path_type": "hardlink",
+      "sha256": "ed91bfe3ea5f3d8fc8d8f4edc668446240502b4316f1a96479f89d27380ae856",
+      "size_in_bytes": 1561
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/alm_sim.v",
+      "path_type": "hardlink",
+      "sha256": "819f60243771dec4503e40b42f9e6c7fa865fc970083ba07103a8afa042e6af1",
+      "size_in_bytes": 16111
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/arith_alm_map.v",
+      "path_type": "hardlink",
+      "sha256": "673a10abd724ba0cb8c628f3296f60819a84e373f0f0191a1f84546299df588d",
+      "size_in_bytes": 2167
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/bram_m10k.txt",
+      "path_type": "hardlink",
+      "sha256": "18a518ee22792d8ccc7f4c7019521d43bbe66616ed4eb11df64b8f968556614e",
+      "size_in_bytes": 795
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/bram_m20k.txt",
+      "path_type": "hardlink",
+      "sha256": "264fc59931fd9e01c1362311dcc0f0e9e0b5a21fdc7a6e1a84bd97fbabba6b22",
+      "size_in_bytes": 813
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/bram_m20k_map.v",
+      "path_type": "hardlink",
+      "sha256": "b7402068ea00c14b915962e80701675adb8f2fec726e7acf62a44fbbe5292c4b",
+      "size_in_bytes": 727
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/dff_map.v",
+      "path_type": "hardlink",
+      "sha256": "3675087bd0a218eaaa7d7da71eb20b817c9cffe5ce19c73a76099a86b52d030d",
+      "size_in_bytes": 592
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/dff_sim.v",
+      "path_type": "hardlink",
+      "sha256": "e6b3cb751cea4d8940f5584192c64dd8b79d08cf4e212c35dd88ccd847c4f983",
+      "size_in_bytes": 4398
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "69e61e59c0d31206efd5403b4695ca96b1d85bb47fe7172d766f0841c760cdf6",
+      "size_in_bytes": 942
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/dsp_sim.v",
+      "path_type": "hardlink",
+      "sha256": "86c410e6b1d0dac815dc12243bbf89b352730eff54deafc3f1fbb6220070e3d9",
+      "size_in_bytes": 1488
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/lutram_mlab.txt",
+      "path_type": "hardlink",
+      "sha256": "7e351a87e3a20163cafe24a9ffda626b2a2200e2f8f117f8437735acfd69cebf",
+      "size_in_bytes": 333
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/megafunction_bb.v",
+      "path_type": "hardlink",
+      "sha256": "0c343744cbbcd016f1005264bcb34fc3476fc5cea051612be7dd2fd5f017f514",
+      "size_in_bytes": 23994
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/mem_sim.v",
+      "path_type": "hardlink",
+      "sha256": "879105b2ba0d4089e3c5b8ca0532357e0d0278dad3cb5f4efb127526dcd2be19",
+      "size_in_bytes": 4315
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/misc_sim.v",
+      "path_type": "hardlink",
+      "sha256": "9036ee1237ac5cfa8662850b99ab70525fa5cbc6682dd1765bf7d4da3b93943d",
+      "size_in_bytes": 582
+    },
+    {
+      "_path": "share/yosys/intel_alm/common/quartus_rename.v",
+      "path_type": "hardlink",
+      "sha256": "1a053d5e061eb5c010bfa82497c37d7374abf8658182050dbb0ce66d62feed9a",
+      "size_in_bytes": 7338
+    },
+    {
+      "_path": "share/yosys/intel_alm/cyclonev/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "b2b4f3506a5225f78cf53bf1f0355846b1b2a9b0a9d492b5e208a304acb38bc2",
+      "size_in_bytes": 5690
+    },
+    {
+      "_path": "share/yosys/machxo2/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "88275a16714e4ac26c9e613c59798dc01580182968db49137ddccfd8b194a3e5",
+      "size_in_bytes": 1409
+    },
+    {
+      "_path": "share/yosys/machxo2/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "7dc8978bab7c1ecc0feb2506122a6beed8763d04c41bdf0c3828ae090dd8a844",
+      "size_in_bytes": 5472
+    },
+    {
+      "_path": "share/yosys/mul2dsp.v",
+      "path_type": "hardlink",
+      "sha256": "8e44d1bcfae6d6bee7e3bf67ad3d7520bf31806ceb349c9b4603c918f5d06e60",
+      "size_in_bytes": 9383
+    },
+    {
+      "_path": "share/yosys/nexus/arith_map.v",
+      "path_type": "hardlink",
+      "sha256": "c8e9b9e5d238449f095aa875a812dbc0f9fe45079b0477272db978fabfa5a363",
+      "size_in_bytes": 2875
+    },
+    {
+      "_path": "share/yosys/nexus/brams.txt",
+      "path_type": "hardlink",
+      "sha256": "4c87f1ba163fa17028ee5f82057316d01e3ab6ed4a54b566de47d7c3c83472b8",
+      "size_in_bytes": 1250
+    },
+    {
+      "_path": "share/yosys/nexus/brams_init.vh",
+      "path_type": "hardlink",
+      "sha256": "bb377fcf430ae2fe820a3632d8c5d1bdcf4ec68f3b047145febe1075a8add467",
+      "size_in_bytes": 6197
+    },
+    {
+      "_path": "share/yosys/nexus/brams_map.v",
+      "path_type": "hardlink",
+      "sha256": "4e648aeaa12282750a507b37e908e137c7c6d1af5e04e0aa2372ebd6a5289050",
+      "size_in_bytes": 2834
+    },
+    {
+      "_path": "share/yosys/nexus/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "29db561b54a2608bcc012ac8f2e21a5ebffda2710ada10790d27343600d9e379",
+      "size_in_bytes": 4288
+    },
+    {
+      "_path": "share/yosys/nexus/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "d7baab6c9ed245c289d9b659599f865dfa3466d44612ae8f921d2c0dc2cf8f6e",
+      "size_in_bytes": 26164
+    },
+    {
+      "_path": "share/yosys/nexus/cells_xtra.v",
+      "path_type": "hardlink",
+      "sha256": "9c6058e9b95640e71bf7caf28714c49c9ca08df1bf8d4dfe3909e59185d79aa8",
+      "size_in_bytes": 1171875
+    },
+    {
+      "_path": "share/yosys/nexus/dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "b4a4ae93e96e02d8ee3c194e8cc9421568e3f6c91ec9ecba61f3e8c485180605",
+      "size_in_bytes": 1750
+    },
+    {
+      "_path": "share/yosys/nexus/latches_map.v",
+      "path_type": "hardlink",
+      "sha256": "10900547548ef48157ece04a888335da18644d943972df297ec8af5fc0b3633b",
+      "size_in_bytes": 269
+    },
+    {
+      "_path": "share/yosys/nexus/lrams.txt",
+      "path_type": "hardlink",
+      "sha256": "33580dc3ddca93dda74505f37bfc6490b0a94ed69717f01d4657f093c4448100",
+      "size_in_bytes": 338
+    },
+    {
+      "_path": "share/yosys/nexus/lrams_init.vh",
+      "path_type": "hardlink",
+      "sha256": "67dd123c50035753e54728f0d82ff4b5f8804998316d7e8b7dab7ec6ac26613c",
+      "size_in_bytes": 12690
+    },
+    {
+      "_path": "share/yosys/nexus/lrams_map.v",
+      "path_type": "hardlink",
+      "sha256": "7880c010646b78382d43312d702d509ebc9ae2d607bfd331e64ee29d4300527b",
+      "size_in_bytes": 1217
+    },
+    {
+      "_path": "share/yosys/nexus/lutrams.txt",
+      "path_type": "hardlink",
+      "sha256": "3e70c943251e8f2b61f0f2ee7160b5e149a2126cbab2bfd3b4467ce2a3331c9e",
+      "size_in_bytes": 589
+    },
+    {
+      "_path": "share/yosys/nexus/lutrams_map.v",
+      "path_type": "hardlink",
+      "sha256": "b308fb3e6b7c783150f706976c307c9c29701dff735b57276422fc2a28c46a2f",
+      "size_in_bytes": 571
+    },
+    {
+      "_path": "share/yosys/nexus/parse_init.vh",
+      "path_type": "hardlink",
+      "sha256": "d661f1bcd8250b7efdeb4a9b80497662eab2e5054033403e360f66ab725a8331",
+      "size_in_bytes": 888
+    },
+    {
+      "_path": "share/yosys/pmux2mux.v",
+      "path_type": "hardlink",
+      "sha256": "c0d310564fe91bebe94303fde2c78c610ee77aa2d54602ebc2c0488d9afd7a8b",
+      "size_in_bytes": 363
+    },
+    {
+      "_path": "share/yosys/python3/__pycache__/smtio.cpython-37.pyc",
+      "path_type": "hardlink",
+      "sha256": "751d0115d9be247b96c37b7f47e165331245c250c94e9983765f647eb6085e06",
+      "size_in_bytes": 31012
+    },
+    {
+      "_path": "share/yosys/python3/smtio.py",
+      "path_type": "hardlink",
+      "sha256": "10fd2763b9dedfae865dc0717b803fb5eb45f36917cf689a1dc1bc04367b7a8a",
+      "size_in_bytes": 42134
+    },
+    {
+      "_path": "share/yosys/quicklogic/abc9_map.v",
+      "path_type": "hardlink",
+      "sha256": "a33717cb569289c1a8aa2e3ae89227f1055d5b2d969e165b505e8ac0e2f9448f",
+      "size_in_bytes": 797
+    },
+    {
+      "_path": "share/yosys/quicklogic/abc9_model.v",
+      "path_type": "hardlink",
+      "sha256": "d26489d018d3353fa28bc2a6f772a7c14181bc23d3a29cb1f9996c3822414ff5",
+      "size_in_bytes": 208
+    },
+    {
+      "_path": "share/yosys/quicklogic/abc9_unmap.v",
+      "path_type": "hardlink",
+      "sha256": "a9e7bfb41b2a686711446d16e99b1ef5b3c7b24d67e5876e1993a32c86f71fe9",
+      "size_in_bytes": 398
+    },
+    {
+      "_path": "share/yosys/quicklogic/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "7c7c92e73c3998eb8b59751b4fb45cddfd66f55a283b605669907587e9dfb09a",
+      "size_in_bytes": 402
+    },
+    {
+      "_path": "share/yosys/quicklogic/lut_sim.v",
+      "path_type": "hardlink",
+      "sha256": "d612ee191afe048cc43b3ff1aabb558464fe5602a3d474e4a07c2db036189029",
+      "size_in_bytes": 1938
+    },
+    {
+      "_path": "share/yosys/quicklogic/pp3_cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "8f97ba62bf7a23ad0b3bc4b4888a164e323c8a3bbefd23e4b22766ccaf8941c6",
+      "size_in_bytes": 535
+    },
+    {
+      "_path": "share/yosys/quicklogic/pp3_cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "07a3567f150f299514f506e8aa560f65465b6c706c52721064a4481ba72ea458",
+      "size_in_bytes": 6393
+    },
+    {
+      "_path": "share/yosys/quicklogic/pp3_ffs_map.v",
+      "path_type": "hardlink",
+      "sha256": "44daaf117c961d9a00f2b83c13b5046244b4f422f626e5dad6b9569c935c3abe",
+      "size_in_bytes": 198
+    },
+    {
+      "_path": "share/yosys/quicklogic/pp3_latches_map.v",
+      "path_type": "hardlink",
+      "sha256": "77b54a80c55182bb81fca3f5c128cc5bbb3f0174fdfb0671ac7964db004f47f3",
+      "size_in_bytes": 269
+    },
+    {
+      "_path": "share/yosys/quicklogic/pp3_lut_map.v",
+      "path_type": "hardlink",
+      "sha256": "7de4952eaa0af9cb6bcc0ebaec1f82ac4960894c6c804be02c351b3aee255a4e",
+      "size_in_bytes": 981
+    },
+    {
+      "_path": "share/yosys/sf2/arith_map.v",
+      "path_type": "hardlink",
+      "sha256": "895ae47c7a7aea5b81a488a30ea217fcaef9811d1ca0aa23987fc64cea4c924a",
+      "size_in_bytes": 901
+    },
+    {
+      "_path": "share/yosys/sf2/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "22854151b7126d8f30169b4d56d06f53a3387fc6924bbf4490edeb313032b436",
+      "size_in_bytes": 1796
+    },
+    {
+      "_path": "share/yosys/sf2/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "f33ee8d423d14ac9a8b5aa3c8c747e5865c152c849a3ff3b6523178ccf23b021",
+      "size_in_bytes": 6067
+    },
+    {
+      "_path": "share/yosys/simcells.v",
+      "path_type": "hardlink",
+      "sha256": "4ca98a7e86c3a8060903bf948124968978a384e60ea52cbf483e74fe92767067",
+      "size_in_bytes": 84024
+    },
+    {
+      "_path": "share/yosys/simlib.v",
+      "path_type": "hardlink",
+      "sha256": "140737696a747c56e5fe14535b7e228f8d18d770b3622bd7a6d7dd1e5fed684a",
+      "size_in_bytes": 57691
+    },
+    {
+      "_path": "share/yosys/techmap.v",
+      "path_type": "hardlink",
+      "sha256": "94d41d589931c5e6f858c052b23c1c8ea6d5b2f81b23164c5fd61c66d569b1fd",
+      "size_in_bytes": 16424
+    },
+    {
+      "_path": "share/yosys/xilinx/abc9_model.v",
+      "path_type": "hardlink",
+      "sha256": "bab0f9afab07f838b978fb842b630cbfdaadbfb04cc4890bbbf4a342c5beb91a",
+      "size_in_bytes": 1536
+    },
+    {
+      "_path": "share/yosys/xilinx/arith_map.v",
+      "path_type": "hardlink",
+      "sha256": "d3f1557a6f66bbfd815d6689bcb64a36c35ba566a1eff675b135ae717dbfff5b",
+      "size_in_bytes": 4795
+    },
+    {
+      "_path": "share/yosys/xilinx/brams_init_16.vh",
+      "path_type": "hardlink",
+      "sha256": "440e9dbbe5a164c9b422f7cbee89d1e395247ba377d12b0296a022cb6579b90a",
+      "size_in_bytes": 2112
+    },
+    {
+      "_path": "share/yosys/xilinx/brams_init_18.vh",
+      "path_type": "hardlink",
+      "sha256": "fd4b5c356cb2fef9433a6fe758667353ca09e0f3487bcf6ff242b5866793c8a3",
+      "size_in_bytes": 82624
+    },
+    {
+      "_path": "share/yosys/xilinx/brams_init_32.vh",
+      "path_type": "hardlink",
+      "sha256": "d183478553d9e2f325eaa9966f33b60ebc77d41ead3b9b5b09907294ef2a1707",
+      "size_in_bytes": 4224
+    },
+    {
+      "_path": "share/yosys/xilinx/brams_init_36.vh",
+      "path_type": "hardlink",
+      "sha256": "83826a4acd6675315332d9799b92442c0a82e49efdfa546b56a459f9e243ad7d",
+      "size_in_bytes": 167248
+    },
+    {
+      "_path": "share/yosys/xilinx/brams_init_8.vh",
+      "path_type": "hardlink",
+      "sha256": "f23a9b8efd9e219f2c5770f849fcaab7321a5fd5a384dba2ee6a57eca043c280",
+      "size_in_bytes": 1056
+    },
+    {
+      "_path": "share/yosys/xilinx/brams_init_9.vh",
+      "path_type": "hardlink",
+      "sha256": "87576c7cc2200e95c88869f53255e56f5ee375c7cd3782db29f8a7c6a728dc03",
+      "size_in_bytes": 40312
+    },
+    {
+      "_path": "share/yosys/xilinx/cells_map.v",
+      "path_type": "hardlink",
+      "sha256": "7ea225803f046b33cbe2c44c44834bfd497546d71cfd255dfe870188f30e3f1a",
+      "size_in_bytes": 16633
+    },
+    {
+      "_path": "share/yosys/xilinx/cells_sim.v",
+      "path_type": "hardlink",
+      "sha256": "07c37b746daf84f25e00d2b5b22819e1f4bea08b4d7f81c7bf9a04582249ee9b",
+      "size_in_bytes": 165482
+    },
+    {
+      "_path": "share/yosys/xilinx/cells_xtra.v",
+      "path_type": "hardlink",
+      "sha256": "192f491d289f683c4669b65da31321b88371753c2ec37aab559882daec78df2a",
+      "size_in_bytes": 1371368
+    },
+    {
+      "_path": "share/yosys/xilinx/ff_map.v",
+      "path_type": "hardlink",
+      "sha256": "0f99a90a1f7623d982ceef4d311ae848b122aa33f04a82d798423a2671584423",
+      "size_in_bytes": 5063
+    },
+    {
+      "_path": "share/yosys/xilinx/lut4_lutrams.txt",
+      "path_type": "hardlink",
+      "sha256": "61a10061d9a7f13eeada26e633bfd827f941f841aa9d0dc4ae49527a60f58290",
+      "size_in_bytes": 247
+    },
+    {
+      "_path": "share/yosys/xilinx/lut6_lutrams.txt",
+      "path_type": "hardlink",
+      "sha256": "3852078b7443c2b67d4e8468606073d4f46e6a1cb77b52cf54df18866bd8c181",
+      "size_in_bytes": 1901
+    },
+    {
+      "_path": "share/yosys/xilinx/lut_map.v",
+      "path_type": "hardlink",
+      "sha256": "2e8c54c9d5e6c5cf9b747f80ea0ab6927399dff98dbcfff3452780007f199e28",
+      "size_in_bytes": 3604
+    },
+    {
+      "_path": "share/yosys/xilinx/lutrams_map.v",
+      "path_type": "hardlink",
+      "sha256": "d2cd3fbef8566cd7b61bd5e42f027620f3d8d5d77cfabd32dd1bd72eb70b30c6",
+      "size_in_bytes": 8649
+    },
+    {
+      "_path": "share/yosys/xilinx/mux_map.v",
+      "path_type": "hardlink",
+      "sha256": "5c4758262ee7ed49d79db53fd0670a6531aa2147582a44313e28c63a401b2ffb",
+      "size_in_bytes": 2572
+    },
+    {
+      "_path": "share/yosys/xilinx/xc2v_brams.txt",
+      "path_type": "hardlink",
+      "sha256": "aae5e74d15a4a4a61795c811002b1e5e62c2868d72a07bd106d39d27acd77668",
+      "size_in_bytes": 592
+    },
+    {
+      "_path": "share/yosys/xilinx/xc2v_brams_map.v",
+      "path_type": "hardlink",
+      "sha256": "ecb3ca95fb04669702c67c71423daae5850d766d75ad7095d409b4eecc49fba7",
+      "size_in_bytes": 6108
+    },
+    {
+      "_path": "share/yosys/xilinx/xc3s_mult_map.v",
+      "path_type": "hardlink",
+      "sha256": "9078f391760fa709beab674190dff3b53deefac15d102002677e76181626d14b",
+      "size_in_bytes": 280
+    },
+    {
+      "_path": "share/yosys/xilinx/xc3sa_brams.txt",
+      "path_type": "hardlink",
+      "sha256": "a3ee883a9238cbc2dd3b6048ff2c0c88cfa0284c015feb7d31de2368c32de254",
+      "size_in_bytes": 865
+    },
+    {
+      "_path": "share/yosys/xilinx/xc3sda_brams.txt",
+      "path_type": "hardlink",
+      "sha256": "6d6b9e27f00664a3300bb7cd45358751afc8d61c5481643ae9eb326e884f0212",
+      "size_in_bytes": 654
+    },
+    {
+      "_path": "share/yosys/xilinx/xc3sda_dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "786087665fc698cac3cde0c0255dbca74fcb2372787ff4bb929367be285f79fa",
+      "size_in_bytes": 594
+    },
+    {
+      "_path": "share/yosys/xilinx/xc4v_dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "781b1c55de1095c2c2012187e901e30c711a5bf675a7d3fc5e5dade4482a5ee1",
+      "size_in_bytes": 699
+    },
+    {
+      "_path": "share/yosys/xilinx/xc5v_dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "e9fc970b4252451ae3e863eda99e68abae515cdf9cce4d05a619a03fc26e1356",
+      "size_in_bytes": 830
+    },
+    {
+      "_path": "share/yosys/xilinx/xc6s_brams.txt",
+      "path_type": "hardlink",
+      "sha256": "7c1b9fc4cda1fd25e61649fab5d806ba72299144f6550a1e64f09a7a33b51ded",
+      "size_in_bytes": 1523
+    },
+    {
+      "_path": "share/yosys/xilinx/xc6s_brams_map.v",
+      "path_type": "hardlink",
+      "sha256": "1386db74ccfe12c1d525bd3abe4b8bead00ba88702562e8f5636ac917be62581",
+      "size_in_bytes": 5957
+    },
+    {
+      "_path": "share/yosys/xilinx/xc6s_dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "581b8a2947eb895be812555ea4cfd1514456cb080324de9d70e48037ae2a1ccb",
+      "size_in_bytes": 597
+    },
+    {
+      "_path": "share/yosys/xilinx/xc7_brams_map.v",
+      "path_type": "hardlink",
+      "sha256": "d7978470eb06926a33948751cf8dcd17feb1437d3d390b866977bd17bb007b3f",
+      "size_in_bytes": 8661
+    },
+    {
+      "_path": "share/yosys/xilinx/xc7_dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "b90d9592c7849255a70e255b93d9fd08b14936b7a7b25b5fc20b6b4e9cb859d1",
+      "size_in_bytes": 934
+    },
+    {
+      "_path": "share/yosys/xilinx/xc7_xcu_brams.txt",
+      "path_type": "hardlink",
+      "sha256": "4eed6b2aa9369baa21aa1406d50a679e90d1090eb39ea57635e5c51f31699d3f",
+      "size_in_bytes": 2928
+    },
+    {
+      "_path": "share/yosys/xilinx/xcu_brams_map.v",
+      "path_type": "hardlink",
+      "sha256": "911f2edbf06d5ed2aaa64390d1e6474efd36d7daf4c92d67c8e68f9617d958ec",
+      "size_in_bytes": 9088
+    },
+    {
+      "_path": "share/yosys/xilinx/xcu_dsp_map.v",
+      "path_type": "hardlink",
+      "sha256": "1434f75687f1c1fc4b8e2d36e973f8de0c69ea211b7145ff246247ca185d26af",
+      "size_in_bytes": 933
+    },
+    {
+      "_path": "share/yosys/xilinx/xcup_urams.txt",
+      "path_type": "hardlink",
+      "sha256": "44992d6c462f141101764d88fdb54e79017075e3297162f4a074440f6841fd25",
+      "size_in_bytes": 275
+    },
+    {
+      "_path": "share/yosys/xilinx/xcup_urams_map.v",
+      "path_type": "hardlink",
+      "sha256": "67f3df04dda17cdd41cb09794fc9baaa786a24d542ebd22e69f67f5b4523c2c2",
+      "size_in_bytes": 942
+    }
+  ],
+  "paths_version": 1
+}
